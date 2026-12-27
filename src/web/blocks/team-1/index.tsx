@@ -33,10 +33,10 @@ export function TeamGrid({
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
           }
         >
-          <h2 className="text-pretty font-semibold text-4xl text-foreground tracking-tight sm:text-5xl">
+          <h2 className="text-pretty font-semibold text-4xl text-primary-foreground tracking-tight sm:text-5xl">
             {title}
           </h2>
-          <p className="mt-6 text-foreground/70 text-lg/8">{description}</p>
+          <p className="mt-6 text-primary-foreground/90 text-lg/8">{description}</p>
         </motion.div>
         <motion.ul
           className="mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 xl:grid-cols-4"
@@ -97,20 +97,20 @@ export function TeamGrid({
                   />
                 </motion.div>
                 {/* Name */}
-                <h3 className="mt-6 font-semibold text-foreground text-lg/8 tracking-tight">
+                <h3 className="mt-6 font-semibold text-primary-foreground text-lg/8 tracking-tight">
                   {member.name}
                 </h3>
                 {/* Role */}
-                <p className="text-base/7 text-foreground/70">{member.role}</p>
+                <p className="text-base/7 text-primary-foreground/90">{member.role}</p>
                 {/* Location */}
                 {member.location ? (
-                  <p className="text-foreground/70 text-sm/6">
+                  <p className="text-primary-foreground/90 text-sm/6">
                     {member.location}
                   </p>
                 ) : null}
                 {/* Bio */}
                 {member.bio ? (
-                  <p className="mt-2 text-foreground/70 text-sm">
+                  <p className="mt-2 text-primary-foreground/90 text-sm">
                     {member.bio}
                   </p>
                 ) : null}

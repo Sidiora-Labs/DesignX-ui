@@ -86,6 +86,16 @@ npx shadcn@latest add @dx/theme @dx/button
 
 Browse the full catalog at [dxuireact.com](https://dxuireact.com).
 
+## Sidiora Signals and video flows
+
+The default theme uses Inter Variable, Fragment Mono and the palette in `sidiora-signals.css`. Keep that file and the semantic mappings in `src/web/dx-theme.css` synchronized. The registry build checks the values before packaging the standalone theme.
+
+The catalog groups variants under their base components. The command palette and direct CLI installs still accept each variant slug. For example, `motion-button` is available from the Button page.
+
+Open `/blocks?category=video` for eight original Remotion compositions. After initializing DX UI, add one with `dx-ui add signal-prompt`. The other slugs are `signal-inbox`, `signal-direct`, `signal-channel`, `signal-signup`, `signal-checkout`, `signal-settings` and `signal-onboarding`.
+
+Each default export is a responsive player with playback controls. The named scene export runs inside Remotion. For example, use `PromptScene` from `components/blocks/signal-prompt` with a 960 × 660 composition at 30 fps for 270 frames. The source includes the timing and content. The scenes illustrate interactions and make no network requests for accounts, payments or AI responses.
+
 ## Development
 
 This repository contains the documentation site, the component sources, the registry build, and the CLI.

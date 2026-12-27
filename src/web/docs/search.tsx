@@ -28,7 +28,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import { useTheme } from "@/components/theme-provider";
-import { blocks, catalog, type CatalogGroup, groupLabels, guides } from "./catalog";
+import { blocks, registryCatalog as catalog, type CatalogGroup, groupLabels, guides } from "./catalog";
 
 const GROUP_ICONS: Record<CatalogGroup, React.ComponentType> = {
   ui: BoxIcon,
@@ -118,7 +118,7 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
               <SparklesIcon /> DX Gradient accent
             </CommandItem>
             <CommandItem value="accent ink" onSelect={() => go(() => setAccent("ink"))}>
-              <PaletteIcon /> Ink accent
+              <PaletteIcon /> Sidiora Signals
             </CommandItem>
           </CommandGroup>
         </CommandList>

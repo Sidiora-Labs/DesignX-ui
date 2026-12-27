@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-context-menu",
   "type": "registry:component",
-  "title": "Context Menu",
+  "title": "Motion Context Menu",
   "description": "A right-click and long-press menu with spring entrance.",
   "dependencies": [
     "lucide-react@^0.577.0",

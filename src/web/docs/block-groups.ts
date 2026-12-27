@@ -3,6 +3,7 @@ import { blocks, type BlockItem } from "./catalog";
 /** Gallery categories, derived from the block slug so `catalog.ts` stays plain data. */
 export type BlockGroupId =
   | "application"
+  | "video"
   | "heroes"
   | "features"
   | "logos"
@@ -28,6 +29,7 @@ const PREFIX: [string, BlockGroupId][] = [
 ];
 
 export const blockGroupLabels: Record<BlockGroupId, string> = {
+  video: "Video flows",
   application: "Application",
   heroes: "Heroes",
   features: "Features",
@@ -42,6 +44,7 @@ export const blockGroupLabels: Record<BlockGroupId, string> = {
 };
 
 export function blockGroupOf(block: BlockItem): BlockGroupId {
+  if (block.category === "video") return "video";
   if ((block.category ?? "application") === "application") return "application";
   return PREFIX.find(([p]) => block.slug.startsWith(p))?.[1] ?? "application";
 }

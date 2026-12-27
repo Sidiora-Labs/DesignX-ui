@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-tabs",
   "type": "registry:component",
-  "title": "Tabs",
+  "title": "Motion Tabs",
   "description": "Scrollable tabs with a shared-layout indicator.",
   "dependencies": [
     "lucide-react@^0.577.0",

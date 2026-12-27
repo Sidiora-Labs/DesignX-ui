@@ -3,7 +3,7 @@ import { cx } from "class-variance-authority";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import React from "react";
 import VoiceOrb from "@/components/agents/voice-orb";
-import { useClickOutside } from "./use-click-outside";
+import { useOnClickOutside } from "@/lib/hooks/use-on-click-outside";
 
 const SPEED = 1;
 const SUCCESS_DURATION = 1500;
@@ -53,7 +53,7 @@ export function MorphSurface() {
     }, SUCCESS_DURATION);
   }, [closeFeedback]);
 
-  useClickOutside(rootRef, closeFeedback);
+  useOnClickOutside(rootRef, closeFeedback);
 
   const context = React.useMemo(
     () => ({

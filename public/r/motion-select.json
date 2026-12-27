@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-select",
   "type": "registry:component",
-  "title": "Select",
+  "title": "Motion Select",
   "description": "A select whose popup grows out of its trigger.",
   "dependencies": [
     "lucide-react@^0.577.0",

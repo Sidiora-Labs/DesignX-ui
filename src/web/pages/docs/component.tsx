@@ -2,7 +2,7 @@ import * as React from "react";
 import { Link, useParams } from "wouter";
 import { ArrowUpRightIcon } from "lucide-react";
 
-import { catalog, catalogBySlug, groupLabels } from "@/docs/catalog";
+import { registryCatalog as catalog, variantOf, catalogBySlug, groupLabels } from "@/docs/catalog";
 import { KitCard } from "@/landing/kit-card";
 import { apiDocs } from "@/docs/api";
 import { CodeBlock } from "@/docs/code-block";
@@ -59,6 +59,9 @@ export default function ComponentDocPage() {
             { title: item.title },
           ]}
         >
+          {catalog.filter((entry) => entry !== item && (variantOf[entry.slug] ?? entry.slug) === (variantOf[slug] ?? slug)).map((entry) => (
+            <Link key={entry.slug} className={tagLink} href={`/docs/components/${entry.slug}`}>{entry.title} <ArrowUpRightIcon /></Link>
+          ))}
           {item.base && (
             <a href={`https://base-ui.com/react/components/${item.base}`} target="_blank" rel="noreferrer" className={tagLink}>
               Base UI <ArrowUpRightIcon />

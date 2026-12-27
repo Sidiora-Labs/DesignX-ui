@@ -17,7 +17,7 @@ export function IntroductionGuide() {
         source into your app and it becomes your code.
       </p>
       <p>
-        The visual language is calm and tonal. Actions are pill-shaped. Surfaces step through a five-level container
+        Sidiora Signals pairs blue actions with 12px corners and white cards. Surfaces step through a five-level container
         ladder instead of stacking shadows, and interactive states use a shared state layer. Motion runs on springs with
         no bounce. A separate set of <strong>DX Motion</strong> components adds expressive micro-interactions: smooth
         carets, rolling digits, gooey filters and the DX gradient glow.
@@ -112,8 +112,7 @@ export default function App() {
       <CodeBlock lang="bash" code={`npx shadcn@latest add @dx/theme @dx/button`} />
       <h2 id="fonts">Fonts</h2>
       <p>
-        The theme uses Google Sans Flex and Google Sans Code and falls back to system UI fonts. Load the fonts in your{" "}
-        <code>index.html</code>, or set <code>--font-sans</code> and <code>--font-mono</code> to fonts of your own.
+        The theme bundles Inter Variable and Fragment Mono via Fontsource. Set <code>--font-sans</code> and <code>--font-mono</code> to fonts of your own.
       </p>
     </>
   );

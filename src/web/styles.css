@@ -2,18 +2,15 @@
 @import "tw-animate-css";
 @import "./dx-theme.css";
 
+@import "@fontsource-variable/inter";
+@import "@fontsource/fragment-mono";
+
 @custom-variant dark (&:is(.dark *));
 
-/* ==========================================================================
-   Site chrome — "graphite on vellum" (not part of the registry)
-   The landing, docs, blocks and themes pages wear this monochrome skin.
-   The component theme in dx-theme.css is untouched: live previews render
-   inside `.dx-scope` frames with the tokens users actually install.
-   ========================================================================== */
 @theme inline {
-  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-editorial: "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --font-code: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-ui: var(--font-sans);
+  --font-editorial: var(--font-sans);
+  --font-code: var(--font-mono);
 
   --color-canvas: var(--site-canvas);
   --color-tile: var(--site-tile);
@@ -26,33 +23,17 @@
   --color-faint: var(--site-faint);
 }
 
-:root,
-.light {
-  --site-canvas: #fafafa;
-  --site-tile: #ededed;
-  --site-hairline: #e5e7eb;
-  --site-divider: #dadada;
-  --site-graphite: #242424;
-  --site-on-graphite: #fafafa;
-  --site-ink: #171717;
-  --site-pencil: #5c5c5c;
-  --site-faint: #a3a3a3;
-  --site-bevel:
-    inset 0 4px 4px -2px rgba(255, 255, 255, 0.25), inset 0 -4px 4px -2px rgba(0, 0, 0, 0.25),
-    inset -2px 0 2px -2px rgba(255, 255, 255, 0.1);
-}
-/* The reference is light-only; dark is the same drawing on carbon paper. */
-.dark {
-  --site-canvas: #171717;
-  --site-tile: #242424;
-  --site-hairline: #2e2e2e;
-  --site-divider: #3a3a3a;
-  --site-graphite: #fafafa;
-  --site-on-graphite: #171717;
-  --site-ink: #fafafa;
-  --site-pencil: #a3a3a3;
-  --site-faint: #6e6e6e;
-  --site-bevel: inset 0 4px 4px -2px rgba(255, 255, 255, 0.6), inset 0 -4px 4px -2px rgba(0, 0, 0, 0.16);
+:root, .light, .dark {
+  --site-canvas: var(--background);
+  --site-tile: var(--container);
+  --site-hairline: var(--border);
+  --site-divider: var(--container-higher);
+  --site-graphite: var(--primary);
+  --site-on-graphite: var(--primary-foreground);
+  --site-ink: var(--foreground);
+  --site-pencil: var(--muted-foreground);
+  --site-faint: var(--muted-foreground);
+  --site-bevel: inset 0 1px 0 rgb(255 255 255 / 16%);
 }
 
 @layer base {

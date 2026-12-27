@@ -45,8 +45,14 @@ for (const theme of ["light", "dark"]) {
   }, theme);
   for (const slug of slugs) {
     const page = await ctx.newPage();
+    // Video thumbnails use a stable, populated frame instead of racing playback.
+    const video = slug.startsWith("signal-");
+    if (video) await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`${base}/blocks/view/${slug}`, { waitUntil: "networkidle", timeout: 60_000 }).catch(() => {});
-    await page.waitForTimeout(2200); // entrance animations and count-ups
+    await page.waitForSelector("html[data-block-view] #root > :first-child", { state: "attached" });
+    if (video) await page.getByText("Complete", { exact: true }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(video ? 350 : 2200); // entrance animations and count-ups
     // Strip dev/analytics overlays injected on localhost so they don't end up in the thumbnail.
     await page.evaluate(() => {
       for (const el of document.querySelectorAll("body *")) {

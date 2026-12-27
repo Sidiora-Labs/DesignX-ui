@@ -9,6 +9,9 @@
     "lucide-react@^0.577.0",
     "motion@^14.0.0"
   ],
+  "registryDependencies": [
+    "@dx/use-on-click-outside"
+  ],
   "files": [
     {
       "path": "components/elements/spring-modal.tsx",

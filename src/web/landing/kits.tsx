@@ -1,4 +1,3 @@
-import * as React from "react";
 import { Link } from "wouter";
 import { ArrowRightIcon, BotIcon, ChartColumnIcon, ComponentIcon, WandSparklesIcon } from "lucide-react";
 

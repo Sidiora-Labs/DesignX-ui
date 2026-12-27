@@ -3,12 +3,15 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-popover",
   "type": "registry:component",
-  "title": "Popover",
+  "title": "Motion Popover",
   "description": "A hover or click popover that springs from its anchor.",
   "dependencies": [
     "motion@^14.0.0"
   ],
   "registryDependencies": [
+    "@dx/use-dismiss",
+    "@dx/use-hover-gesture",
+    "@dx/use-tap-gesture",
     "@dx/utils"
   ],
   "files": [

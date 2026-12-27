@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "DesignX <ui@designx.dev>",
+  "name": "signal-prompt",
+  "type": "registry:block",
+  "title": "Ask Atlas",
+  "description": "Remotion video · AI prompt to animated regional comparison chart.",
+  "dependencies": [
+    "@remotion/player@^4.0.551",
+    "remotion@^4.0.551"
+  ],
+  "registryDependencies": [
+    "@dx/badge",
+    "@dx/card"
+  ],
+  "files": [
+    {
+      "path": "blocks/signal-prompt.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/signal-prompt.tsx",
+      "content": "import { useCurrentFrame } from \"remotion\";\nimport { Board, Reveal, SignalPlayer, progress } from \"./shared/signal-player\";\nexport function PromptScene() {\n  const f = useCurrentFrame();\n  const prompt = \"Compare weekly signups across regions\";\n  return (\n    <Board label=\"Analyst\" title=\"Ask Atlas\">\n      <div className=\"rounded-md border bg-muted p-4\">\n        {prompt.slice(0, Math.floor(prompt.length * progress(f, 15, 62)))}\n        <span className=\"text-primary\">{f < 80 ? \"▏\" : \" ↗\"}</span>\n      </div>\n      <div className=\"h-48\">\n        {f < 106 ? (\n          <Reveal at={82}>Reading signup data…</Reveal>\n        ) : (\n          <>\n            {[\"North\", \"West\", \"East\"].map((region, i) => {\n              const value = Math.round(\n                [840, 535, 320][i] * progress(f, 106 + i * 12, 43),\n              );\n              return (\n                <div key={region} className=\"mb-3 flex items-center gap-4\">\n                  <span className=\"w-20\">{region}</span>\n                  <div className=\"flex-1\">\n                    <div\n                      className=\"h-5 rounded-sm bg-primary\"\n                      style={{ width: value / 9 + \"%\" }}\n                    />\n                  </div>\n                  <span className=\"w-16 text-right font-mono\">{value}</span>\n                </div>\n              );\n            })}\n            <Reveal at={187}>\n              <p className=\"text-success\">\n                North leads with nearly half of signups.\n              </p>\n            </Reveal>\n          </>\n        )}\n      </div>\n    </Board>\n  );\n}\nexport default function Prompt() {\n  return <SignalPlayer scene={PromptScene} />;\n}\n"
+    },
+    {
+      "path": "blocks/shared/signal-player.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/shared/signal-player.tsx",
+      "content": "import {\n  useSyncExternalStore,\n  type ComponentType,\n  type ReactNode,\n} from \"react\";\nimport { Player } from \"@remotion/player\";\nimport { AbsoluteFill, interpolate, useCurrentFrame } from \"remotion\";\nimport { Card } from \"@/components/ui/card\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport const video = {\n  compositionWidth: 960,\n  compositionHeight: 660,\n  fps: 30,\n  durationInFrames: 270,\n};\nconst query = \"(prefers-reduced-motion: reduce)\";\nfunction subscribe(fn: () => void) {\n  const media = window.matchMedia(query);\n  media.addEventListener(\"change\", fn);\n  return () => media.removeEventListener(\"change\", fn);\n}\nexport function SignalPlayer({ scene }: { scene: ComponentType }) {\n  const still = useSyncExternalStore(\n    subscribe,\n    () => window.matchMedia(query).matches,\n    () => true,\n  );\n  return (\n    <div className=\"grid min-h-svh place-items-center bg-background\">\n      <Player\n        key={String(still)}\n        component={scene}\n        {...video}\n        controls\n        loop\n        autoPlay={!still}\n        initialFrame={still ? 218 : 0}\n        style={{ width: \"100%\", maxWidth: 960 }}\n      />\n    </div>\n  );\n}\nexport function progress(frame: number, start: number, length = 14) {\n  return interpolate(frame, [start, start + length], [0, 1], {\n    extrapolateLeft: \"clamp\",\n    extrapolateRight: \"clamp\",\n  });\n}\nexport function Reveal({ at, children }: { at: number; children: ReactNode }) {\n  const t = 1 - (1 - progress(useCurrentFrame(), at)) ** 3;\n  return (\n    <div style={{ opacity: t, transform: `translateY(${(1 - t) * 22}px)` }}>\n      {children}\n    </div>\n  );\n}\nexport function Board({\n  label,\n  title,\n  children,\n}: {\n  label: string;\n  title: string;\n  children: ReactNode;\n}) {\n  const frame = useCurrentFrame();\n  return (\n    <AbsoluteFill\n      className=\"items-center justify-center bg-background font-sans text-foreground\"\n      style={{\n        backgroundImage: \"radial-gradient(var(--border) 1px, transparent 1px)\",\n        backgroundSize: \"18px 18px\",\n      }}\n    >\n      <div className=\"absolute top-11 flex w-[740px] items-center gap-4 font-mono text-base uppercase tracking-widest text-muted-foreground\">\n        <span className=\"size-3 rounded-full bg-primary\" />\n        Sidiora / {label}\n        <div className=\"ml-auto flex gap-1\">\n          {[0, 1, 2, 3].map((i) => (\n            <span\n              key={i}\n              className=\"h-1.5 w-12 overflow-hidden rounded-full bg-container-higher\"\n            >\n              <span\n                className=\"block h-full bg-primary\"\n                style={{ width: progress(frame, i * 67.5, 67.5) * 100 + \"%\" }}\n              />\n            </span>\n          ))}\n        </div>\n      </div>\n      <Reveal at={0}>\n        <Card className=\"w-[660px] gap-5 rounded-lg p-8 text-[22px] leading-snug shadow-float\">\n          <div className=\"flex items-center justify-between border-b pb-5\">\n            <h1 className=\"text-[32px] font-semibold tracking-tight\">\n              {title}\n            </h1>\n            <Badge\n              className=\"text-base\"\n              variant={frame >= 210 ? \"success\" : \"tonal\"}\n            >\n              {frame >= 210 ? \"Complete\" : \"In progress\"}\n            </Badge>\n          </div>\n          {children}\n        </Card>\n      </Reveal>\n    </AbsoluteFill>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "signal"
+  ],
+  "meta": {
+    "iframeHeight": "680px",
+    "preview": "https://dxuireact.com/blocks#signal-prompt"
+  }
+}

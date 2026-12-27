@@ -6,8 +6,21 @@
    ========================================================================== */
 
 @theme inline {
-  --font-sans: "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-violet: #7242dc;
+  --color-mint: #069980;
+  --color-ember: #ee7227;
+  --color-carbon: #47546b;
+  --color-rose: #c03772;
+  --color-well: #e9ebef;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Fragment Mono", monospace;
+  --text-reading: 16px;
+  --text-label: 12px;
+  --text-title: 40px;
+  --space-unit: 4px;
+  --time-press: 120ms;
+  --time-change: 180ms;
+  --ease-settle: cubic-bezier(.2,.7,.25,1);
 
   /* The whole scale hangs off --radius (12px by default): 4 · 8 · 12 · 16 · 24 · 36 */
   --radius-xs: calc(var(--radius) / 3);
@@ -17,9 +30,27 @@
   --radius-xl: calc(var(--radius) * 2);
   --radius-2xl: calc(var(--radius) * 3);
 
-  --ease-dx: cubic-bezier(0.2, 0, 0, 1);
+  --ease-dx: var(--ease-settle);
+  --default-transition-duration: var(--time-change);
+  --default-transition-timing-function: var(--ease-settle);
+  --spacing: var(--space-unit);
   --ease-dx-out: cubic-bezier(0.05, 0.7, 0.1, 1);
 
+  /* Brand utilities and direct CSS references in blocks and effects. */
+  --color-brand: var(--primary);
+  --color-brand-secondary: color-mix(in srgb, var(--primary) 85%, black);
+  --color-brand-light: color-mix(in srgb, var(--primary) 60%, white);
+  --color-up: var(--success);
+  --color-down: var(--destructive);
+  --color-green: var(--success);
+  --color-green-hover: color-mix(in srgb, var(--success) 85%, black);
+  --color-green-fg: var(--destructive-foreground);
+  --color-blue: var(--primary);
+  --color-blue-hover: var(--color-brand-secondary);
+  --color-blue-fg: var(--primary-foreground);
+  --color-amber: var(--warning);
+  --color-amber-hover: color-mix(in srgb, var(--warning) 85%, black);
+  --color-amber-fg: var(--destructive-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--background);
@@ -72,53 +103,53 @@
 :root,
 .light {
   --radius: 12px;
-  --background: #ffffff;
-  --foreground: #121317;
-  --container: #f8f9fc;
-  --container-high: #eff2f7;
+  --background: #f5f6f8;
+  --foreground: #14161c;
+  --container: #ffffff;
+  --container-high: #e9ebef;
   --container-higher: #e6eaf0;
   --container-highest: #e1e6ec;
   --card: #ffffff;
-  --card-foreground: #121317;
+  --card-foreground: #14161c;
   --popover: #ffffff;
-  --popover-foreground: #121317;
-  --primary: #121317;
+  --popover-foreground: #14161c;
+  --primary: #143dff;
   --primary-foreground: #ffffff;
   --primary-fill: none;
-  --secondary: #eff2f7;
-  --secondary-foreground: #121317;
-  --muted: #f8f9fc;
-  --muted-foreground: #45474d;
-  --accent: #eff2f7;
-  --accent-foreground: #121317;
-  --destructive: #be1c1b;
+  --secondary: #e9ebef;
+  --secondary-foreground: #14161c;
+  --muted: #f5f6f8;
+  --muted-foreground: #59616f;
+  --accent: #e9ebef;
+  --accent-foreground: #14161c;
+  --destructive: #ac2638;
   --destructive-foreground: #ffffff;
-  --destructive-container: #ffeef7;
-  --success: #008052;
-  --success-container: #daf9d4;
-  --warning: #d05600;
-  --warning-container: #fcffad;
-  --info: #2b4fda;
-  --info-container: #dcf1ff;
-  --border: rgba(33, 34, 38, 0.12);
+  --destructive-container: #ffe8eb;
+  --success: #086749;
+  --success-container: #def6ed;
+  --warning: #894201;
+  --warning-container: #fff1df;
+  --info: #153bb9;
+  --info-container: #e5ebff;
+  --border: #dfe2e8;
   --border-strong: rgba(33, 34, 38, 0.24);
   --outline-variant: rgba(33, 34, 38, 0.06);
-  --input: rgba(33, 34, 38, 0.16);
-  --ring: #121317;
+  --input: #dfe2e8;
+  --ring: #143dff;
   --overlay: rgba(18, 19, 23, 0.32);
-  --chart-1: #2b4fda;
-  --chart-2: #0ebc5f;
-  --chart-3: #ffcf03;
-  --chart-4: #de249e;
-  --chart-5: #7372fe;
-  --sidebar: #f8f9fc;
-  --sidebar-foreground: #121317;
-  --sidebar-primary: #121317;
+  --chart-1: #143dff;
+  --chart-2: #069980;
+  --chart-3: #ee7227;
+  --chart-4: #c03772;
+  --chart-5: #7242dc;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14161c;
+  --sidebar-primary: #143dff;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eff2f7;
-  --sidebar-accent-foreground: #121317;
-  --sidebar-border: rgba(33, 34, 38, 0.08);
-  --sidebar-ring: #121317;
+  --sidebar-accent: #e9ebef;
+  --sidebar-accent-foreground: #14161c;
+  --sidebar-border: #dfe2e8;
+  --sidebar-ring: #143dff;
 
   --state-hover: 0.05;
   --state-press: 0.09;
@@ -175,7 +206,7 @@
   --card-foreground: #f8f9fc;
   --popover: #1b1c20;
   --popover-foreground: #f8f9fc;
-  --primary: #f8f9fc;
+  --primary: #91adff;
   --primary-foreground: #121317;
   --secondary: #212226;
   --secondary-foreground: #f8f9fc;
@@ -196,7 +227,7 @@
   --border-strong: rgba(230, 234, 240, 0.24);
   --outline-variant: rgba(230, 234, 240, 0.06);
   --input: rgba(230, 234, 240, 0.16);
-  --ring: #f8f9fc;
+  --ring: #91adff;
   --overlay: rgba(0, 0, 0, 0.56);
   --chart-1: #3c90ff;
   --chart-2: #0ebc5f;
@@ -205,12 +236,12 @@
   --chart-5: #6a64fd;
   --sidebar: #18191d;
   --sidebar-foreground: #f8f9fc;
-  --sidebar-primary: #f8f9fc;
+  --sidebar-primary: #91adff;
   --sidebar-primary-foreground: #121317;
   --sidebar-accent: #212226;
   --sidebar-accent-foreground: #f8f9fc;
   --sidebar-border: rgba(230, 234, 240, 0.08);
-  --sidebar-ring: #f8f9fc;
+  --sidebar-ring: #91adff;
   --state-hover: 0.06;
   --state-press: 0.1;
   --state-focus: 0.14;
@@ -333,7 +364,7 @@
     opacity: 0;
     pointer-events: none;
     z-index: -1;
-    transition: opacity 150ms var(--ease-dx);
+    transition: opacity var(--time-press) var(--ease-dx);
   }
   @media (hover: hover) {
     &:hover:not([data-disabled]):not(:disabled)::before {
@@ -374,8 +405,8 @@
   transform-origin: var(--transform-origin);
   transition:
     opacity 160ms var(--ease-dx),
-    transform 180ms var(--ease-dx),
-    scale 180ms var(--ease-dx);
+    transform var(--time-change) var(--ease-dx),
+    scale var(--time-change) var(--ease-dx);
   &[data-starting-style],
   &[data-ending-style] {
     opacity: 0;

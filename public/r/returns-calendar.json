@@ -12,6 +12,8 @@
     "@dx/lib-ease",
     "@dx/motion-tooltip",
     "@dx/number-ticker",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

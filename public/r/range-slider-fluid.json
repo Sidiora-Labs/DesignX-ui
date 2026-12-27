@@ -11,6 +11,7 @@
   "registryDependencies": [
     "@dx/lib-ease",
     "@dx/lib-touch",
+    "@dx/use-slider",
     "@dx/utils"
   ],
   "files": [

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { animate, type AnimationPlaybackControlsWithThen as AnimationPlaybackControls } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { useClickOutside } from "./use-click-outside";
+import { useOnClickOutside } from "@/lib/hooks/use-on-click-outside";
 
 const MEASURE_DELAY_SHORT = 100;
 const MEASURE_DELAY_LONG = 500;
@@ -90,7 +90,7 @@ export default function GooeyPopover({
     }
   }, [isOpen, setIsOpen]);
 
-  useClickOutside(containerRef, handleClose);
+  useOnClickOutside(containerRef, handleClose);
 
   // Escape key to close
   useEffect(() => {

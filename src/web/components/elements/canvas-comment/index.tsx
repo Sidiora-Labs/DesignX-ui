@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { imageUrl, somePeople } from "@/lib/demo-data";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { useClickOutside } from "./use-click-outside";
+import { useOnClickOutside } from "@/lib/hooks/use-on-click-outside";
 
 const [DEFAULT_AUTHOR] = somePeople(1, 11);
 
@@ -66,7 +66,7 @@ export default function CanvasComment({
   const shouldReduceMotion = useReducedMotion();
 
   // Close comment when clicking outside
-  useClickOutside(containerRef, () => {
+  useOnClickOutside(containerRef, () => {
     if (isOpen) {
       setIsOpen(false);
     }

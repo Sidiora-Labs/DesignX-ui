@@ -54,7 +54,7 @@ export default function BlocksPage() {
             Building blocks for the <Serif>real thing.</Serif>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-[1.33] tracking-[-0.025em] text-pretty text-pencil">
-            Dashboards, auth flows and marketing sections composed from DX UI. Open one to preview it at any viewport, then add it to your app
+            Remotion videos, dashboards, auth flows and marketing sections composed from DX UI. Open one to preview it at any viewport, then add it to your app
             with one command.
           </p>
         </header>

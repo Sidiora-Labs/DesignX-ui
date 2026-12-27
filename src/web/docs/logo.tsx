@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * The DX UI mark. Rendered from /brand so it stays crisp at any size; the site
- * chrome is monochrome, so the mark is drawn in graphite unless `color` is set.
+ * mark follows the site theme unless `color` is set.
  */
 export function DxMark({ className, color = false }: { className?: string; color?: boolean }) {
   return (

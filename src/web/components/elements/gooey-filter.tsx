@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { GooeyFilter as Filter } from "@/components/dx/gooey";
 import { type ElementType, type ReactNode, useId } from "react";
 
 const DEFAULT_STRENGTH = 8;
@@ -47,30 +47,10 @@ export default function GooeyFilter({
 
   return (
     <>
-      <svg
-        aria-hidden="true"
-        className="absolute"
-        style={{ height: 0, overflow: "hidden", width: 0 }}
-      >
-        <defs>
-          <filter id={filterId}>
-            <feGaussianBlur
-              in="SourceGraphic"
-              result="blur"
-              stdDeviation={resolvedStrength}
-            />
-            <feColorMatrix
-              in="blur"
-              result="goo"
-              type="matrix"
-              values={`1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${resolvedContrast} ${resolvedContrast * MATRIX_ALPHA_OFFSET_RATIO}`}
-            />
-            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-          </filter>
-        </defs>
-      </svg>
+      <Filter id={filterId} blur={resolvedStrength} contrast={resolvedContrast}
+        threshold={resolvedContrast * MATRIX_ALPHA_OFFSET_RATIO} composite="atop" />
       <Wrapper
-        className={cn(className)}
+        className={className}
         style={{ filter: `url(#${filterId})` }}
       >
         {children}

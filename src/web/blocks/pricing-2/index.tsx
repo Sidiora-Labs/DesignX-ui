@@ -143,7 +143,7 @@ export function PricingModern() {
                   }`}
                 />
                 <button
-                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-white"
+                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-primary-foreground"
                   data-active={!isAnnual}
                   onClick={() => setIsAnnual(false)}
                   type="button"
@@ -151,7 +151,7 @@ export function PricingModern() {
                   Monthly
                 </button>
                 <button
-                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-white"
+                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-primary-foreground"
                   data-active={isAnnual}
                   onClick={() => setIsAnnual(true)}
                   type="button"
@@ -248,7 +248,7 @@ export function PricingModern() {
                   animate={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                   }
-                  className="group relative flex h-[650px] cursor-pointer flex-col overflow-hidden rounded-2xl border bg-primary p-8"
+                  className="group relative flex h-[650px] cursor-pointer flex-col overflow-hidden rounded-2xl border-primary bg-container p-8 ring-1 ring-primary"
                   data-animate-card
                   initial={
                     shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 40 }
@@ -270,7 +270,7 @@ export function PricingModern() {
                     {/* Title */}
                     <h3 className="mb-4 flex items-center gap-2 font-bold text-2xl text-foreground">
                       Pro{" "}
-                      <div className="rounded-full bg-brand px-2 py-1 font-bold text-white text-xs">
+                      <div className="rounded-full bg-brand px-2 py-1 font-bold text-primary-foreground text-xs">
                         Most Popular
                       </div>
                     </h3>

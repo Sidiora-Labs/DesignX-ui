@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-checkbox",
   "type": "registry:component",
-  "title": "Checkbox",
+  "title": "Motion Checkbox",
   "description": "A checkbox with a drawn tick and squash on press.",
   "dependencies": [
     "motion@^14.0.0"

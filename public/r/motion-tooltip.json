@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-tooltip",
   "type": "registry:component",
-  "title": "Tooltip",
+  "title": "Motion Tooltip",
   "description": "Tooltips that glide between anchors and can follow the cursor.",
   "dependencies": [
     "@floating-ui/dom@^1.8.0",
@@ -11,6 +11,9 @@
   ],
   "registryDependencies": [
     "@dx/lib-ease",
+    "@dx/use-dismiss",
+    "@dx/use-hover-gesture",
+    "@dx/use-tap-gesture",
     "@dx/utils"
   ],
   "files": [

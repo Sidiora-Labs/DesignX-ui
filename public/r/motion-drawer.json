@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-drawer",
   "type": "registry:component",
-  "title": "Drawer",
+  "title": "Motion Drawer",
   "description": "A draggable drawer with snap points.",
   "dependencies": [
     "motion@^14.0.0"

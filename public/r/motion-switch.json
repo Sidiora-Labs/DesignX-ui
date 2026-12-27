@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-switch",
   "type": "registry:component",
-  "title": "Switch",
+  "title": "Motion Switch",
   "description": "A switch with a stretchy thumb.",
   "dependencies": [
     "motion@^14.0.0"

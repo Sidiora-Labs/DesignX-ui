@@ -10,6 +10,8 @@
   ],
   "registryDependencies": [
     "@dx/lib-ease",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

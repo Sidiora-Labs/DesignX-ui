@@ -57,26 +57,58 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "theme",
       "type": "registry:style",
-      "title": "DX Theme",
+      "title": "Sidiora Signals",
       "description": "Tokens, surface ladder, state layers and the DX Gradient accent. Import after tailwindcss.",
       "dependencies": [
-        "tw-animate-css"
+        "tw-animate-css",
+        "@fontsource-variable/inter",
+        "@fontsource/fragment-mono"
       ],
       "registryDependencies": [
         "@dx/utils"
       ],
       "cssVars": {
         "theme": {
-          "font-sans": "\"Google Sans Flex\", \"Google Sans\", ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "\"Google Sans Code\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "color-violet": "#7242dc",
+          "color-mint": "#069980",
+          "color-ember": "#ee7227",
+          "color-carbon": "#47546b",
+          "color-rose": "#c03772",
+          "color-well": "#e9ebef",
+          "font-sans": "\"Inter Variable\", system-ui, sans-serif",
+          "font-mono": "\"Fragment Mono\", monospace",
+          "text-reading": "16px",
+          "text-label": "12px",
+          "text-title": "40px",
+          "space-unit": "4px",
+          "time-press": "120ms",
+          "time-change": "180ms",
+          "ease-settle": "cubic-bezier(.2,.7,.25,1)",
           "radius-xs": "calc(var(--radius) / 3)",
           "radius-sm": "calc(var(--radius) * 2 / 3)",
           "radius-md": "var(--radius)",
           "radius-lg": "calc(var(--radius) * 4 / 3)",
           "radius-xl": "calc(var(--radius) * 2)",
           "radius-2xl": "calc(var(--radius) * 3)",
-          "ease-dx": "cubic-bezier(0.2, 0, 0, 1)",
+          "ease-dx": "var(--ease-settle)",
+          "default-transition-duration": "var(--time-change)",
+          "default-transition-timing-function": "var(--ease-settle)",
+          "spacing": "var(--space-unit)",
           "ease-dx-out": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "color-brand": "var(--primary)",
+          "color-brand-secondary": "color-mix(in srgb, var(--primary) 85%, black)",
+          "color-brand-light": "color-mix(in srgb, var(--primary) 60%, white)",
+          "color-up": "var(--success)",
+          "color-down": "var(--destructive)",
+          "color-green": "var(--success)",
+          "color-green-hover": "color-mix(in srgb, var(--success) 85%, black)",
+          "color-green-fg": "var(--destructive-foreground)",
+          "color-blue": "var(--primary)",
+          "color-blue-hover": "var(--color-brand-secondary)",
+          "color-blue-fg": "var(--primary-foreground)",
+          "color-amber": "var(--warning)",
+          "color-amber-hover": "color-mix(in srgb, var(--warning) 85%, black)",
+          "color-amber-fg": "var(--destructive-foreground)",
           "color-background": "var(--background)",
           "color-foreground": "var(--foreground)",
           "color-surface": "var(--background)",
@@ -127,53 +159,53 @@
         },
         "light": {
           "radius": "12px",
-          "background": "#ffffff",
-          "foreground": "#121317",
-          "container": "#f8f9fc",
-          "container-high": "#eff2f7",
+          "background": "#f5f6f8",
+          "foreground": "#14161c",
+          "container": "#ffffff",
+          "container-high": "#e9ebef",
           "container-higher": "#e6eaf0",
           "container-highest": "#e1e6ec",
           "card": "#ffffff",
-          "card-foreground": "#121317",
+          "card-foreground": "#14161c",
           "popover": "#ffffff",
-          "popover-foreground": "#121317",
-          "primary": "#121317",
+          "popover-foreground": "#14161c",
+          "primary": "#143dff",
           "primary-foreground": "#ffffff",
           "primary-fill": "none",
-          "secondary": "#eff2f7",
-          "secondary-foreground": "#121317",
-          "muted": "#f8f9fc",
-          "muted-foreground": "#45474d",
-          "accent": "#eff2f7",
-          "accent-foreground": "#121317",
-          "destructive": "#be1c1b",
+          "secondary": "#e9ebef",
+          "secondary-foreground": "#14161c",
+          "muted": "#f5f6f8",
+          "muted-foreground": "#59616f",
+          "accent": "#e9ebef",
+          "accent-foreground": "#14161c",
+          "destructive": "#ac2638",
           "destructive-foreground": "#ffffff",
-          "destructive-container": "#ffeef7",
-          "success": "#008052",
-          "success-container": "#daf9d4",
-          "warning": "#d05600",
-          "warning-container": "#fcffad",
-          "info": "#2b4fda",
-          "info-container": "#dcf1ff",
-          "border": "rgba(33, 34, 38, 0.12)",
+          "destructive-container": "#ffe8eb",
+          "success": "#086749",
+          "success-container": "#def6ed",
+          "warning": "#894201",
+          "warning-container": "#fff1df",
+          "info": "#153bb9",
+          "info-container": "#e5ebff",
+          "border": "#dfe2e8",
           "border-strong": "rgba(33, 34, 38, 0.24)",
           "outline-variant": "rgba(33, 34, 38, 0.06)",
-          "input": "rgba(33, 34, 38, 0.16)",
-          "ring": "#121317",
+          "input": "#dfe2e8",
+          "ring": "#143dff",
           "overlay": "rgba(18, 19, 23, 0.32)",
-          "chart-1": "#2b4fda",
-          "chart-2": "#0ebc5f",
-          "chart-3": "#ffcf03",
-          "chart-4": "#de249e",
-          "chart-5": "#7372fe",
-          "sidebar": "#f8f9fc",
-          "sidebar-foreground": "#121317",
-          "sidebar-primary": "#121317",
+          "chart-1": "#143dff",
+          "chart-2": "#069980",
+          "chart-3": "#ee7227",
+          "chart-4": "#c03772",
+          "chart-5": "#7242dc",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "#14161c",
+          "sidebar-primary": "#143dff",
           "sidebar-primary-foreground": "#ffffff",
-          "sidebar-accent": "#eff2f7",
-          "sidebar-accent-foreground": "#121317",
-          "sidebar-border": "rgba(33, 34, 38, 0.08)",
-          "sidebar-ring": "#121317",
+          "sidebar-accent": "#e9ebef",
+          "sidebar-accent-foreground": "#14161c",
+          "sidebar-border": "#dfe2e8",
+          "sidebar-ring": "#143dff",
           "state-hover": "0.05",
           "state-press": "0.09",
           "state-focus": "0.12",
@@ -225,7 +257,7 @@
           "card-foreground": "#f8f9fc",
           "popover": "#1b1c20",
           "popover-foreground": "#f8f9fc",
-          "primary": "#f8f9fc",
+          "primary": "#91adff",
           "primary-foreground": "#121317",
           "secondary": "#212226",
           "secondary-foreground": "#f8f9fc",
@@ -246,7 +278,7 @@
           "border-strong": "rgba(230, 234, 240, 0.24)",
           "outline-variant": "rgba(230, 234, 240, 0.06)",
           "input": "rgba(230, 234, 240, 0.16)",
-          "ring": "#f8f9fc",
+          "ring": "#91adff",
           "overlay": "rgba(0, 0, 0, 0.56)",
           "chart-1": "#3c90ff",
           "chart-2": "#0ebc5f",
@@ -255,12 +287,12 @@
           "chart-5": "#6a64fd",
           "sidebar": "#18191d",
           "sidebar-foreground": "#f8f9fc",
-          "sidebar-primary": "#f8f9fc",
+          "sidebar-primary": "#91adff",
           "sidebar-primary-foreground": "#121317",
           "sidebar-accent": "#212226",
           "sidebar-accent-foreground": "#f8f9fc",
           "sidebar-border": "rgba(230, 234, 240, 0.08)",
-          "sidebar-ring": "#f8f9fc",
+          "sidebar-ring": "#91adff",
           "state-hover": "0.06",
           "state-press": "0.1",
           "state-focus": "0.14",
@@ -508,7 +540,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Pill-shaped actions with a shared state-layer system. Seven variants, eight sizes.",
+      "description": "Rounded actions with a shared state-layer system. Seven variants, eight sizes.",
       "dependencies": [
         "@base-ui/react@^1.8.0",
         "class-variance-authority@^0.7.1"
@@ -3503,6 +3535,8 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/popover-morph",
+        "@dx/use-media-query",
+        "@dx/use-touch-capable",
         "@dx/utils"
       ],
       "files": [
@@ -4067,6 +4101,7 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-favicon",
         "@dx/utils"
       ],
       "files": [
@@ -4108,6 +4143,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -4975,6 +5012,8 @@
         "@dx/lib-ease",
         "@dx/motion-tooltip",
         "@dx/number-ticker",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -5117,6 +5156,8 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/motion-tooltip",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -5232,6 +5273,8 @@
         "@dx/lib-ease",
         "@dx/motion-tooltip",
         "@dx/number-ticker",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -5298,6 +5341,8 @@
         "@dx/lib-ease",
         "@dx/motion-tooltip",
         "@dx/number-ticker",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -5359,6 +5404,8 @@
         "@dx/lib-ease",
         "@dx/motion-tooltip",
         "@dx/number-ticker",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -7229,7 +7276,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-button",
       "type": "registry:component",
-      "title": "Button",
+      "title": "Motion Button",
       "description": "Spring-pressed buttons with stateful, magnetic and metallic variants.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -7237,6 +7284,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -7289,7 +7338,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-input",
       "type": "registry:component",
-      "title": "Input",
+      "title": "Motion Input",
       "description": "A text field with a floating label and animated validation.",
       "dependencies": [
         "motion@^14.0.0"
@@ -7322,7 +7371,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-select",
       "type": "registry:component",
-      "title": "Select",
+      "title": "Motion Select",
       "description": "A select whose popup grows out of its trigger.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -7391,7 +7440,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-combobox",
       "type": "registry:component",
-      "title": "Combobox",
+      "title": "Motion Combobox",
       "description": "A searchable select with a sliding highlight.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -7517,7 +7566,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-checkbox",
       "type": "registry:component",
-      "title": "Checkbox",
+      "title": "Motion Checkbox",
       "description": "A checkbox with a drawn tick and squash on press.",
       "dependencies": [
         "motion@^14.0.0"
@@ -7585,7 +7634,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-switch",
       "type": "registry:component",
-      "title": "Switch",
+      "title": "Motion Switch",
       "description": "A switch with a stretchy thumb.",
       "dependencies": [
         "motion@^14.0.0"
@@ -7618,7 +7667,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-tabs",
       "type": "registry:component",
-      "title": "Tabs",
+      "title": "Motion Tabs",
       "description": "Scrollable tabs with a shared-layout indicator.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -7695,6 +7744,7 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7730,6 +7780,7 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7765,6 +7816,7 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7799,6 +7851,7 @@
       ],
       "registryDependencies": [
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7834,6 +7887,7 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7868,6 +7922,7 @@
       ],
       "registryDependencies": [
         "@dx/lib-touch",
+        "@dx/use-slider",
         "@dx/utils"
       ],
       "files": [
@@ -7939,6 +7994,8 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/popover-morph",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -8262,6 +8319,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -8365,6 +8424,9 @@
         "motion@^14.0.0"
       ],
       "registryDependencies": [
+        "@dx/use-dismiss",
+        "@dx/use-hover-gesture",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -8400,6 +8462,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -8499,12 +8563,15 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-popover",
       "type": "registry:component",
-      "title": "Popover",
+      "title": "Motion Popover",
       "description": "A hover or click popover that springs from its anchor.",
       "dependencies": [
         "motion@^14.0.0"
       ],
       "registryDependencies": [
+        "@dx/use-dismiss",
+        "@dx/use-hover-gesture",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -8576,7 +8643,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-tooltip",
       "type": "registry:component",
-      "title": "Tooltip",
+      "title": "Motion Tooltip",
       "description": "Tooltips that glide between anchors and can follow the cursor.",
       "dependencies": [
         "@floating-ui/dom@^1.8.0",
@@ -8584,6 +8651,9 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-dismiss",
+        "@dx/use-hover-gesture",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -8626,7 +8696,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-context-menu",
       "type": "registry:component",
-      "title": "Context Menu",
+      "title": "Motion Context Menu",
       "description": "A right-click and long-press menu with spring entrance.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -8662,7 +8732,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-drawer",
       "type": "registry:component",
-      "title": "Drawer",
+      "title": "Motion Drawer",
       "description": "A draggable drawer with snap points.",
       "dependencies": [
         "motion@^14.0.0"
@@ -8813,6 +8883,7 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/lib-presence-gate",
+        "@dx/use-modal-scope",
         "@dx/utils"
       ],
       "files": [
@@ -8850,6 +8921,10 @@
         "@dx/lib-command-search",
         "@dx/lib-ease",
         "@dx/lib-presence-gate",
+        "@dx/use-media-query",
+        "@dx/use-on-open",
+        "@dx/use-row-cursor",
+        "@dx/use-touch-capable",
         "@dx/utils"
       ],
       "files": [
@@ -8885,6 +8960,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-on-open",
+        "@dx/use-row-cursor",
         "@dx/utils"
       ],
       "files": [
@@ -8957,6 +9034,9 @@
       "registryDependencies": [
         "@dx/action-swap",
         "@dx/lib-ease",
+        "@dx/use-dismiss",
+        "@dx/use-hover-gesture",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -9053,7 +9133,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-breadcrumb",
       "type": "registry:component",
-      "title": "Breadcrumb",
+      "title": "Motion Breadcrumb",
       "description": "Breadcrumbs that collapse and expand with motion.",
       "dependencies": [
         "lucide-react@^0.577.0",
@@ -9062,6 +9142,8 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/popover-morph",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -9339,6 +9421,9 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-dismiss",
+        "@dx/use-hover-gesture",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -9505,7 +9590,7 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "motion-table",
       "type": "registry:component",
-      "title": "Table",
+      "title": "Motion Table",
       "description": "Sort, resize, reorder, select and edit — a motion data table.",
       "dependencies": [
         "@tanstack/react-virtual@^3.14.13",
@@ -9642,6 +9727,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -9676,6 +9763,8 @@
       ],
       "registryDependencies": [
         "@dx/lib-ease",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -9713,6 +9802,7 @@
         "@dx/action-swap",
         "@dx/lib-ease",
         "@dx/motion-button",
+        "@dx/use-dismiss",
         "@dx/utils"
       ],
       "files": [
@@ -9913,6 +10003,8 @@
         "@dx/action-swap",
         "@dx/lib-ease",
         "@dx/motion-tooltip",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -10121,6 +10213,11 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/motion-tooltip",
+        "@dx/use-dismiss",
+        "@dx/use-hover-capable",
+        "@dx/use-hover-gesture",
+        "@dx/use-media-query",
+        "@dx/use-tap-gesture",
         "@dx/utils"
       ],
       "files": [
@@ -10256,6 +10353,8 @@
       "registryDependencies": [
         "@dx/lib-ease",
         "@dx/text-reveal",
+        "@dx/use-hover-capable",
+        "@dx/use-media-query",
         "@dx/utils"
       ],
       "files": [
@@ -13974,6 +14073,9 @@
         "lucide-react@^0.577.0",
         "motion@^14.0.0"
       ],
+      "registryDependencies": [
+        "@dx/use-on-click-outside"
+      ],
       "files": [
         {
           "path": "components/elements/spring-modal.tsx",
@@ -14780,6 +14882,7 @@
       "registryDependencies": [
         "@dx/avatar",
         "@dx/lib-demo-data",
+        "@dx/use-on-click-outside",
         "@dx/utils"
       ],
       "files": [
@@ -14787,11 +14890,6 @@
           "path": "components/elements/canvas-comment/index.tsx",
           "type": "registry:component",
           "target": "components/elements/canvas-comment/index.tsx"
-        },
-        {
-          "path": "components/elements/canvas-comment/use-click-outside.tsx",
-          "type": "registry:component",
-          "target": "components/elements/canvas-comment/use-click-outside.tsx"
         }
       ],
       "categories": [
@@ -14812,10 +14910,10 @@
       "author": "DesignX <ui@designx.dev>",
       "name": "gooey-filter",
       "type": "registry:component",
-      "title": "Gooey Filter",
+      "title": "Gooey Wrapper",
       "description": "An SVG goo filter that melts shapes together.",
       "registryDependencies": [
-        "@dx/utils"
+        "@dx/gooey"
       ],
       "files": [
         {
@@ -14848,6 +14946,7 @@
         "motion@^14.0.0"
       ],
       "registryDependencies": [
+        "@dx/use-on-click-outside",
         "@dx/utils"
       ],
       "files": [
@@ -14855,11 +14954,6 @@
           "path": "components/elements/gooey-popover/index.tsx",
           "type": "registry:component",
           "target": "components/elements/gooey-popover/index.tsx"
-        },
-        {
-          "path": "components/elements/gooey-popover/use-click-outside.tsx",
-          "type": "registry:component",
-          "target": "components/elements/gooey-popover/use-click-outside.tsx"
         }
       ],
       "categories": [
@@ -16278,6 +16372,9 @@
       "dependencies": [
         "motion@^14.0.0"
       ],
+      "registryDependencies": [
+        "@dx/use-on-click-outside"
+      ],
       "files": [
         {
           "path": "components/elements/job-listing.tsx",
@@ -16544,6 +16641,7 @@
       ],
       "registryDependencies": [
         "@dx/press-button",
+        "@dx/use-on-click-outside",
         "@dx/voice-orb"
       ],
       "files": [
@@ -16551,11 +16649,6 @@
           "path": "components/elements/morph-surface/index.tsx",
           "type": "registry:component",
           "target": "components/elements/morph-surface/index.tsx"
-        },
-        {
-          "path": "components/elements/morph-surface/use-click-outside.tsx",
-          "type": "registry:component",
-          "target": "components/elements/morph-surface/use-click-outside.tsx"
         }
       ],
       "categories": [
@@ -16642,6 +16735,171 @@
           "path": "lib/ease.ts",
           "type": "registry:lib",
           "target": "lib/ease.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-dismiss",
+      "type": "registry:hook",
+      "title": "use-dismiss",
+      "files": [
+        {
+          "path": "lib/hooks/use-dismiss.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-dismiss.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-favicon",
+      "type": "registry:hook",
+      "title": "use-favicon",
+      "files": [
+        {
+          "path": "lib/hooks/use-favicon.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-favicon.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-hover-capable",
+      "type": "registry:hook",
+      "title": "use-hover-capable",
+      "registryDependencies": [
+        "@dx/use-media-query"
+      ],
+      "files": [
+        {
+          "path": "lib/hooks/use-hover-capable.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-capable.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-hover-gesture",
+      "type": "registry:hook",
+      "title": "use-hover-gesture",
+      "files": [
+        {
+          "path": "lib/hooks/use-hover-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-gesture.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "use-media-query",
+      "files": [
+        {
+          "path": "lib/hooks/use-media-query.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-media-query.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-modal-scope",
+      "type": "registry:hook",
+      "title": "use-modal-scope",
+      "files": [
+        {
+          "path": "lib/hooks/use-modal-scope.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-modal-scope.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-on-click-outside",
+      "type": "registry:hook",
+      "title": "use-on-click-outside",
+      "files": [
+        {
+          "path": "lib/hooks/use-on-click-outside.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-on-click-outside.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-on-open",
+      "type": "registry:hook",
+      "title": "use-on-open",
+      "files": [
+        {
+          "path": "lib/hooks/use-on-open.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-on-open.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-row-cursor",
+      "type": "registry:hook",
+      "title": "use-row-cursor",
+      "files": [
+        {
+          "path": "lib/hooks/use-row-cursor.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-row-cursor.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-slider",
+      "type": "registry:hook",
+      "title": "use-slider",
+      "registryDependencies": [
+        "@dx/lib-touch"
+      ],
+      "files": [
+        {
+          "path": "lib/hooks/use-slider.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-slider.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-tap-gesture",
+      "type": "registry:hook",
+      "title": "use-tap-gesture",
+      "files": [
+        {
+          "path": "lib/hooks/use-tap-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-tap-gesture.ts"
+        }
+      ]
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "use-touch-capable",
+      "type": "registry:hook",
+      "title": "use-touch-capable",
+      "registryDependencies": [
+        "@dx/use-media-query"
+      ],
+      "files": [
+        {
+          "path": "lib/hooks/use-touch-capable.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-touch-capable.ts"
         }
       ]
     },
@@ -16748,6 +17006,293 @@
     },
     {
       "author": "DesignX <ui@designx.dev>",
+      "name": "signal-prompt",
+      "type": "registry:block",
+      "title": "Ask Atlas",
+      "description": "Remotion video · AI prompt to animated regional comparison chart.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-prompt.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-prompt.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-prompt"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-inbox",
+      "type": "registry:block",
+      "title": "Field notes",
+      "description": "Remotion video · A chat exchange saved as a launch note.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-inbox.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-inbox.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-thread.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-thread.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-inbox"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-direct",
+      "type": "registry:block",
+      "title": "Riverside",
+      "description": "Remotion video · Direct messages with delivery checks and a heart reaction.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-direct.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-direct.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-thread.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-thread.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-direct"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-channel",
+      "type": "registry:block",
+      "title": "Design ops",
+      "description": "Remotion video · A team channel with threaded approvals.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-channel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-channel.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-thread.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-thread.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-channel"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-signup",
+      "type": "registry:block",
+      "title": "Join Studio North",
+      "description": "Remotion video · Email entry, consent and account confirmation.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-signup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-signup.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-signup"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-checkout",
+      "type": "registry:block",
+      "title": "Studio billing",
+      "description": "Remotion video · Annual pricing switch, order review and receipt.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-checkout.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-checkout.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-checkout"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-settings",
+      "type": "registry:block",
+      "title": "Focus sessions",
+      "description": "Remotion video · Reminder switch, timing menu and volume slider.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-settings.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-settings.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-settings"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
+      "name": "signal-onboarding",
+      "type": "registry:block",
+      "title": "Workspace setup",
+      "description": "Remotion video · Three-step onboarding with progress and invites.",
+      "dependencies": [
+        "@remotion/player@^4.0.551",
+        "remotion@^4.0.551"
+      ],
+      "registryDependencies": [
+        "@dx/badge",
+        "@dx/card"
+      ],
+      "files": [
+        {
+          "path": "blocks/signal-onboarding.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/signal-onboarding.tsx"
+        },
+        {
+          "path": "blocks/shared/signal-player.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/shared/signal-player.tsx"
+        }
+      ],
+      "categories": [
+        "signal"
+      ],
+      "meta": {
+        "iframeHeight": "680px",
+        "preview": "https://dxuireact.com/blocks#signal-onboarding"
+      }
+    },
+    {
+      "author": "DesignX <ui@designx.dev>",
       "name": "dashboard-01",
       "type": "registry:block",
       "title": "Dashboard",
@@ -16774,19 +17319,14 @@
       ],
       "files": [
         {
-          "path": "blocks/dashboard-01/section-cards.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/dashboard-01/section-cards.tsx"
-        },
-        {
-          "path": "blocks/dashboard-01/projects-table.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/dashboard-01/projects-table.tsx"
-        },
-        {
           "path": "blocks/dashboard-01/index.tsx",
           "type": "registry:block",
           "target": "components/blocks/dashboard-01/index.tsx"
+        },
+        {
+          "path": "blocks/dashboard-01/section-cards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-01/section-cards.tsx"
         },
         {
           "path": "blocks/dashboard-01/app-sidebar.tsx",
@@ -16797,6 +17337,11 @@
           "path": "blocks/dashboard-01/chart-area.tsx",
           "type": "registry:block",
           "target": "components/blocks/dashboard-01/chart-area.tsx"
+        },
+        {
+          "path": "blocks/dashboard-01/projects-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-01/projects-table.tsx"
         }
       ],
       "categories": [

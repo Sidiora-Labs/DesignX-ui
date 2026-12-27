@@ -97,7 +97,7 @@ export function ThemingGuide() {
       />
       <h2 id="dx-gradient">DX Gradient accent</h2>
       <p>
-        Add <code>.accent-dx-gradient</code> to <code>&lt;html&gt;</code> and the ink primary becomes the blue DX gradient. Use it for
+        Add <code>.accent-dx-gradient</code> to <code>&lt;html&gt;</code> and the Sidiora blue primary becomes the blue DX gradient. Use it for
         AI-forward products. Default buttons pick up the gradient through the <code>primary-fill</code> utility.
       </p>
       <div className="not-prose accent-dx-gradient my-6 flex flex-wrap items-center gap-3 rounded-xl border border-outline-variant p-6">
@@ -157,7 +157,7 @@ export function TokensGuide() {
         </div>
       </div>
       <h2 id="motion">Easing</h2>
-      <CodeBlock lang="css" code={`--ease-dx: cubic-bezier(0.2, 0, 0, 1);      /* standard */\n--ease-dx-out: cubic-bezier(0.05, 0.7, 0.1, 1); /* emphasized decelerate */`} />
+      <CodeBlock lang="css" code={`--ease-dx: var(--ease-settle);      /* standard */\n--ease-dx-out: cubic-bezier(0.05, 0.7, 0.1, 1); /* emphasized decelerate */`} />
     </>
   );
 }
@@ -166,7 +166,7 @@ export function TypographyGuide() {
   return (
     <>
       <p>
-        UI text uses <strong>Google Sans Flex</strong> with stylistic set 02, and code uses <strong>Google Sans Code</strong>.
+        UI text uses <strong>Inter Variable</strong> with stylistic set 02, and code uses <strong>Fragment Mono</strong>.
         The base size is 14px with a line height of 1.45. Headings stay light (400 to 500) with tight negative tracking.
       </p>
       <div className="not-prose my-8 grid gap-5 rounded-xl border border-outline-variant p-6">
@@ -197,7 +197,7 @@ export function MotionGuide() {
           <strong>Springs with no bounce</strong> for layout: <code>{`{ type: "spring", bounce: 0, duration: 0.5 }`}</code>.
         </li>
         <li>
-          <strong>CSS transitions</strong> of 150 to 250ms on <code>--ease-dx</code> for color and opacity.
+          <strong>CSS transitions</strong> of 120ms for presses and 180ms for changes on <code>--ease-dx</code> for color and opacity.
         </li>
         <li>
           <strong>Popups</strong> fade and scale from 0.96 to 1, starting from the trigger (<code>--transform-origin</code>).

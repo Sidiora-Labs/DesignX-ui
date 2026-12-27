@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "DesignX <ui@designx.dev>",
+  "name": "use-on-click-outside",
+  "type": "registry:hook",
+  "title": "use-on-click-outside",
+  "files": [
+    {
+      "path": "lib/hooks/use-on-click-outside.ts",
+      "type": "registry:hook",
+      "target": "lib/hooks/use-on-click-outside.ts",
+      "content": "import { useEffect, useRef, type RefObject } from \"react\";\n\n/** Calls `handler` on a mousedown/touchstart outside `ref`. */\nexport function useOnClickOutside<T extends Element>(\n  ref: RefObject<T | null>,\n  handler: (event: MouseEvent | TouchEvent) => void,\n) {\n  const cb = useRef(handler);\n  cb.current = handler;\n  useEffect(() => {\n    const listener = (event: MouseEvent | TouchEvent) => {\n      const el = ref.current;\n      if (!el || (event.target instanceof Node && el.contains(event.target))) return;\n      cb.current(event);\n    };\n    document.addEventListener(\"mousedown\", listener);\n    document.addEventListener(\"touchstart\", listener);\n    return () => {\n      document.removeEventListener(\"mousedown\", listener);\n      document.removeEventListener(\"touchstart\", listener);\n    };\n  }, [ref]);\n}\n"
+    }
+  ]
+}

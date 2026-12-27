@@ -5,7 +5,7 @@ import { alpha, contrast, oklch, parseHex, toOklch } from "./color";
 export type NeutralId = "dx" | "neutral" | "stone" | "zinc" | "slate" | "sage" | "mauve";
 export type ThemeConfig = {
   neutral: NeutralId;
-  /** Hex color, or "ink" for the default monochrome primary. */
+  /** Hex color, or "ink" for a monochrome primary. */
   primary: string;
   /** Base radius in px; the scale is derived from it. */
   radius: number;
@@ -15,7 +15,7 @@ export type ThemeConfig = {
   charts: boolean;
 };
 
-export const DEFAULT_CONFIG: ThemeConfig = { neutral: "dx", primary: "ink", radius: 12, gradient: false, charts: false };
+export const DEFAULT_CONFIG: ThemeConfig = { neutral: "dx", primary: "#143dff", radius: 12, gradient: false, charts: false };
 
 export const NEUTRALS: { id: NeutralId; label: string; hue: number; chroma: number }[] = [
   { id: "dx", label: "DX", hue: 270, chroma: 0.008 },
@@ -29,7 +29,7 @@ export const NEUTRALS: { id: NeutralId; label: string; hue: number; chroma: numb
 
 export const PRIMARIES: { id: string; label: string; value: string }[] = [
   { id: "ink", label: "Ink", value: "ink" },
-  { id: "blue", label: "Blue", value: "#2b4fda" },
+  { id: "blue", label: "Blue", value: "#143dff" },
   { id: "violet", label: "Violet", value: "#6d4aff" },
   { id: "rose", label: "Rose", value: "#e11d67" },
   { id: "orange", label: "Orange", value: "#e8590c" },
@@ -41,7 +41,7 @@ export const RADII = [0, 6, 8, 12, 16, 20] as const;
 
 export type Preset = { id: string; label: string; note: string; config: ThemeConfig };
 export const PRESETS: Preset[] = [
-  { id: "default", label: "DX Ink", note: "The shipped theme.", config: DEFAULT_CONFIG },
+  { id: "default", label: "Sidiora Signals", note: "The shipped theme.", config: DEFAULT_CONFIG },
   { id: "gradient", label: "DX Gradient", note: "Blue gradient primary.", config: { neutral: "dx", primary: "#3b6bff", radius: 12, gradient: true, charts: false } },
   { id: "graphite", label: "Graphite", note: "Pure neutral, tighter corners.", config: { neutral: "neutral", primary: "ink", radius: 8, gradient: false, charts: false } },
   { id: "slate", label: "Slate Violet", note: "Cool surfaces, violet actions.", config: { neutral: "slate", primary: "#6d4aff", radius: 12, gradient: false, charts: true } },
@@ -57,7 +57,7 @@ export type ThemeTokens = { light: TokenMap; dark: TokenMap };
 
 /** The neutral ladder exactly as shipped in dx-theme.css. */
 const DX_NEUTRAL: Record<Mode, Record<string, string>> = {
-  light: { bg: "#ffffff", c1: "#f8f9fc", c2: "#eff2f7", c3: "#e6eaf0", c4: "#e1e6ec", fg: "#121317", mfg: "#45474d", pop: "#ffffff", card: "#ffffff", line: "#212226" },
+  light: { bg: "#f5f6f8", c1: "#ffffff", c2: "#e9ebef", c3: "#e6eaf0", c4: "#e1e6ec", fg: "#14161c", mfg: "#59616f", pop: "#ffffff", card: "#ffffff", line: "#212226" },
   dark: { bg: "#121317", c1: "#18191d", c2: "#212226", c3: "#2f3034", c4: "#45474d", fg: "#f8f9fc", mfg: "#b2bbc5", pop: "#1b1c20", card: "#18191d", line: "#e6eaf0" },
 };
 
@@ -88,6 +88,7 @@ function modeTokens(config: ThemeConfig, mode: Mode): TokenMap {
     // Dark surfaces need a slightly lighter primary to keep its presence.
     primary = dark ? oklch(Math.min(0.78, Math.max(p.l + 0.08, 0.62)), p.c, p.h) : oklch(p.l, p.c, p.h);
   }
+  if (config.primary === DEFAULT_CONFIG.primary) primary = dark ? "#91adff" : config.primary;
   const primaryFg = ink ? n.bg : onColor(primary);
   let fill = "none";
   if (config.gradient && !ink) {
@@ -111,7 +112,7 @@ function modeTokens(config: ThemeConfig, mode: Mode): TokenMap {
     "primary-fill": fill,
     secondary: n.c2,
     "secondary-foreground": n.fg,
-    muted: n.c1,
+    muted: !dark && config.neutral === "dx" ? n.bg : n.c1,
     "muted-foreground": n.mfg,
     accent: n.c2,
     "accent-foreground": n.fg,
@@ -130,6 +131,7 @@ function modeTokens(config: ThemeConfig, mode: Mode): TokenMap {
     "sidebar-ring": primary,
   };
 
+  if (!dark && config.neutral === "dx") t.border = t.input = t["sidebar-border"] = "#dfe2e8";
   if (config.charts && !ink) {
     const p = toOklch(primary);
     const step = (i: number) => oklch(dark ? 0.7 : 0.6, Math.max(0.12, p.c * 0.9), (p.h + i * 62) % 360);
@@ -203,7 +205,7 @@ export function decodeConfig(raw: string): ThemeConfig | null {
   if (![...p.keys()].some((k) => ["n", "p", "r", "g", "c"].includes(k))) return null;
   const neutral = NEUTRALS.find((n) => n.id === p.get("n"))?.id ?? DEFAULT_CONFIG.neutral;
   const hex = p.get("p");
-  const primary = hex && isHex(hex) ? `#${hex.replace("#", "").toLowerCase()}` : "ink";
+  const primary = !hex ? DEFAULT_CONFIG.primary : isHex(hex) ? `#${hex.replace("#", "").toLowerCase()}` : "ink";
   const r = Number(p.get("r"));
   const radius = p.has("r") && Number.isFinite(r) ? Math.min(24, Math.max(0, Math.round(r))) : DEFAULT_CONFIG.radius;
   return { neutral, primary, radius, gradient: p.get("g") === "1", charts: p.get("c") === "1" };

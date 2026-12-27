@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "author": "DesignX <ui@designx.dev>",
+  "name": "signal-direct",
+  "type": "registry:block",
+  "title": "Riverside",
+  "description": "Remotion video · Direct messages with delivery checks and a heart reaction.",
+  "dependencies": [
+    "@remotion/player@^4.0.551",
+    "remotion@^4.0.551"
+  ],
+  "registryDependencies": [
+    "@dx/badge",
+    "@dx/card"
+  ],
+  "files": [
+    {
+      "path": "blocks/signal-direct.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/signal-direct.tsx",
+      "content": "import { SignalPlayer } from \"./shared/signal-player\";\nimport { Thread } from \"./shared/signal-thread\";\nexport function DirectScene() {\n  return (\n    <Thread\n      layout=\"direct\"\n      title=\"Mira\"\n      lines={[\n        \"Coffee after the review?\",\n        \"Meet you by the river at four.\",\n        \"I\\u2019ll bring the prints.\",\n      ]}\n    />\n  );\n}\nexport default function Direct() {\n  return <SignalPlayer scene={DirectScene} />;\n}\n"
+    },
+    {
+      "path": "blocks/shared/signal-player.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/shared/signal-player.tsx",
+      "content": "import {\n  useSyncExternalStore,\n  type ComponentType,\n  type ReactNode,\n} from \"react\";\nimport { Player } from \"@remotion/player\";\nimport { AbsoluteFill, interpolate, useCurrentFrame } from \"remotion\";\nimport { Card } from \"@/components/ui/card\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport const video = {\n  compositionWidth: 960,\n  compositionHeight: 660,\n  fps: 30,\n  durationInFrames: 270,\n};\nconst query = \"(prefers-reduced-motion: reduce)\";\nfunction subscribe(fn: () => void) {\n  const media = window.matchMedia(query);\n  media.addEventListener(\"change\", fn);\n  return () => media.removeEventListener(\"change\", fn);\n}\nexport function SignalPlayer({ scene }: { scene: ComponentType }) {\n  const still = useSyncExternalStore(\n    subscribe,\n    () => window.matchMedia(query).matches,\n    () => true,\n  );\n  return (\n    <div className=\"grid min-h-svh place-items-center bg-background\">\n      <Player\n        key={String(still)}\n        component={scene}\n        {...video}\n        controls\n        loop\n        autoPlay={!still}\n        initialFrame={still ? 218 : 0}\n        style={{ width: \"100%\", maxWidth: 960 }}\n      />\n    </div>\n  );\n}\nexport function progress(frame: number, start: number, length = 14) {\n  return interpolate(frame, [start, start + length], [0, 1], {\n    extrapolateLeft: \"clamp\",\n    extrapolateRight: \"clamp\",\n  });\n}\nexport function Reveal({ at, children }: { at: number; children: ReactNode }) {\n  const t = 1 - (1 - progress(useCurrentFrame(), at)) ** 3;\n  return (\n    <div style={{ opacity: t, transform: `translateY(${(1 - t) * 22}px)` }}>\n      {children}\n    </div>\n  );\n}\nexport function Board({\n  label,\n  title,\n  children,\n}: {\n  label: string;\n  title: string;\n  children: ReactNode;\n}) {\n  const frame = useCurrentFrame();\n  return (\n    <AbsoluteFill\n      className=\"items-center justify-center bg-background font-sans text-foreground\"\n      style={{\n        backgroundImage: \"radial-gradient(var(--border) 1px, transparent 1px)\",\n        backgroundSize: \"18px 18px\",\n      }}\n    >\n      <div className=\"absolute top-11 flex w-[740px] items-center gap-4 font-mono text-base uppercase tracking-widest text-muted-foreground\">\n        <span className=\"size-3 rounded-full bg-primary\" />\n        Sidiora / {label}\n        <div className=\"ml-auto flex gap-1\">\n          {[0, 1, 2, 3].map((i) => (\n            <span\n              key={i}\n              className=\"h-1.5 w-12 overflow-hidden rounded-full bg-container-higher\"\n            >\n              <span\n                className=\"block h-full bg-primary\"\n                style={{ width: progress(frame, i * 67.5, 67.5) * 100 + \"%\" }}\n              />\n            </span>\n          ))}\n        </div>\n      </div>\n      <Reveal at={0}>\n        <Card className=\"w-[660px] gap-5 rounded-lg p-8 text-[22px] leading-snug shadow-float\">\n          <div className=\"flex items-center justify-between border-b pb-5\">\n            <h1 className=\"text-[32px] font-semibold tracking-tight\">\n              {title}\n            </h1>\n            <Badge\n              className=\"text-base\"\n              variant={frame >= 210 ? \"success\" : \"tonal\"}\n            >\n              {frame >= 210 ? \"Complete\" : \"In progress\"}\n            </Badge>\n          </div>\n          {children}\n        </Card>\n      </Reveal>\n    </AbsoluteFill>\n  );\n}\n"
+    },
+    {
+      "path": "blocks/shared/signal-thread.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/shared/signal-thread.tsx",
+      "content": "import { useCurrentFrame } from \"remotion\";\nimport { Board, Reveal, progress } from \"./signal-player\";\nexport function Thread({\n  layout,\n  title,\n  lines,\n}: {\n  layout: \"channel\" | \"direct\" | \"inbox\";\n  title: string;\n  lines: [string, string, string];\n}) {\n  const f = useCurrentFrame();\n  const channel = layout === \"channel\";\n  const direct = layout === \"direct\";\n  return (\n    <Board label={layout} title={title}>\n      <div className=\"flex h-[245px] flex-col gap-4\">\n        {lines.map((text, i) => {\n          const own = i === 1;\n          const at = [12, 96, 164][i];\n          return (\n            <Reveal key={i} at={at}>\n              <div\n                className={`flex items-center gap-3 ${own && !channel ? \"justify-end\" : \"\"}`}\n              >\n                {channel && (\n                  <span\n                    className={`grid size-11 place-items-center rounded-md text-lg font-bold ${own ? \"bg-primary text-primary-foreground\" : \"bg-info-container text-info\"}`}\n                  >\n                    {[\"ML\", \"JD\", \"ES\"][i]}\n                  </span>\n                )}\n                <div\n                  className={\n                    channel\n                      ? \"flex-1 border-l-2 pl-4\"\n                      : `rounded-xl px-5 py-3 ${own ? \"rounded-br-xs bg-primary text-primary-foreground\" : \"rounded-bl-xs bg-container-high\"}`\n                  }\n                >\n                  {channel && (\n                    <div className=\"text-base font-semibold text-muted-foreground\">\n                      {[\"Mira\", \"You\", \"Eli\"][i]} · 09:4{i}\n                    </div>\n                  )}\n                  {text}\n                </div>\n                {own && direct && f > 120 && (\n                  <span className=\"text-primary\">✓✓</span>\n                )}\n              </div>\n            </Reveal>\n          );\n        })}\n      </div>\n      <div className=\"flex items-center gap-3 border-t pt-4 text-muted-foreground\">\n        {f < 96 ? (\n          <>\n            {lines[1].slice(\n              0,\n              Math.floor(lines[1].length * progress(f, 35, 52)),\n            )}\n            <span className=\"h-6 w-0.5 bg-primary\" />\n          </>\n        ) : f < 164 ? (\n          <>\n            {channel ? \"Eli\" : title} is typing\n            {\".\".repeat(1 + (Math.floor(f / 7) % 3))}\n          </>\n        ) : (\n          <Reveal at={188}>\n            {direct\n              ? \"♥  Liked by Mira\"\n              : channel\n                ? \"✓  3 approvals · Thread resolved\"\n                : \"★  Saved to launch notes\"}\n          </Reveal>\n        )}\n      </div>\n    </Board>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "signal"
+  ],
+  "meta": {
+    "iframeHeight": "680px",
+    "preview": "https://dxuireact.com/blocks#signal-direct"
+  }
+}

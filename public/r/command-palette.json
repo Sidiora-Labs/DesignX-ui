@@ -13,6 +13,10 @@
     "@dx/lib-command-search",
     "@dx/lib-ease",
     "@dx/lib-presence-gate",
+    "@dx/use-media-query",
+    "@dx/use-on-open",
+    "@dx/use-row-cursor",
+    "@dx/use-touch-capable",
     "@dx/utils"
   ],
   "files": [

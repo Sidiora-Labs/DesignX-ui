@@ -38,7 +38,7 @@ export function AccentToggle() {
       >
         <SparklesIcon />
       </TooltipTrigger>
-      <TooltipContent>{gradient ? "Ink accent" : "DX Gradient accent"}</TooltipContent>
+      <TooltipContent>{gradient ? "Sidiora Signals" : "DX Gradient accent"}</TooltipContent>
     </Tooltip>
   );
 }

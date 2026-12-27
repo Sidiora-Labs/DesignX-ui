@@ -11,6 +11,7 @@
   ],
   "registryDependencies": [
     "@dx/lib-ease",
+    "@dx/use-favicon",
     "@dx/utils"
   ],
   "files": [

@@ -11,7 +11,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { blocks, catalog } from "../src/web/docs/catalog";
+import { blocks, registryCatalog as catalog, variantOf } from "../src/web/docs/catalog";
 import { collectItemFiles, importSpecs, libItemName, resolveKey } from "../src/web/docs/item-files";
 import { modernGuidanceDocs, standardsForItem } from "../src/web/docs/standards";
 
@@ -152,15 +152,26 @@ push({
 });
 
 const themeCss = await read("dx-theme.css");
+const cssVars = parseCssVars(themeCss);
+// The registry ships standalone CSS. Fail on drift from the source palette.
+const signals = await readFile(path.join(root, "sidiora-signals.css"), "utf8");
+for (const [, key, value] of signals.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+  const actual = cssVars.light[key.replace(/^color-/, "")] ?? cssVars.theme[key];
+  if (actual !== value.trim()) throw new Error(`Sidiora token --${key} differs in dx-theme.css`);
+}
+const slugs = new Set(catalog.map((item) => item.slug));
+for (const [slug, base] of Object.entries(variantOf)) {
+  if (!slugs.has(slug) || !slugs.has(base) || variantOf[base]) throw new Error(`Invalid variant ${slug} → ${base}`);
+}
 push({
   name: "theme",
   type: "registry:style",
-  title: "DX Theme",
+  title: "Sidiora Signals",
   description: "Tokens, surface ladder, state layers and the DX Gradient accent. Import after tailwindcss.",
-  dependencies: ["tw-animate-css"],
+  dependencies: ["tw-animate-css", "@fontsource-variable/inter", "@fontsource/fragment-mono"],
   registryDependencies: ns(["utils"]),
-  cssVars: parseCssVars(themeCss),
-  files: [{ path: "dx-theme.css", type: "registry:file", target: "src/dx-theme.css", content: themeCss }],
+  cssVars,
+  files: [{ path: "dx-theme.css", type: "registry:file", target: "src/dx-theme.css", content: '@import "@fontsource-variable/inter";\n@import "@fontsource/fragment-mono";\n' + themeCss }],
 });
 
 /* ------------------------------------------------------------ components */
@@ -242,7 +253,6 @@ for (const c of catalog) {
     console.warn(`! missing source for ${c.slug} (components/${c.src})`);
     continue;
   }
-  graph.libs = graph.libs.filter((l) => !l.path.startsWith("lib/hooks/"));
   const deps = new Set<string>();
   for (const f of graph.files) npmDeps(f.content).forEach((d) => deps.add(d));
   const reg = new Set(graph.deps);
@@ -383,6 +393,7 @@ await writeFile(
   `${JSON.stringify(
     items.map((it) => ({
       name: it.name,
+      variantOf: variantOf[it.name],
       type: it.type,
       title: it.title,
       description: it.description,

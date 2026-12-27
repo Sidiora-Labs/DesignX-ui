@@ -12,6 +12,11 @@
   "registryDependencies": [
     "@dx/lib-ease",
     "@dx/motion-tooltip",
+    "@dx/use-dismiss",
+    "@dx/use-hover-capable",
+    "@dx/use-hover-gesture",
+    "@dx/use-media-query",
+    "@dx/use-tap-gesture",
     "@dx/utils"
   ],
   "files": [

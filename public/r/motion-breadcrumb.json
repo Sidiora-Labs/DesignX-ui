@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-breadcrumb",
   "type": "registry:component",
-  "title": "Breadcrumb",
+  "title": "Motion Breadcrumb",
   "description": "Breadcrumbs that collapse and expand with motion.",
   "dependencies": [
     "lucide-react@^0.577.0",
@@ -12,6 +12,8 @@
   "registryDependencies": [
     "@dx/lib-ease",
     "@dx/popover-morph",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { SPRING_LAYOUT } from "@/lib/ease";
 
 /**
- * Site chrome primitives — the "graphite on vellum" skin worn by the landing,
+ * Site chrome primitives — the Sidiora Signals theme worn by the landing,
  * docs, blocks and themes pages. Not part of the registry: product components
  * live in `components/` and render inside a {@link Frame}.
  */
@@ -16,8 +16,8 @@ type BtnOptions = { variant?: "filled" | "ghost"; size?: "sm" | "md" | "lg"; cla
 /** Class string for the two chrome actions. Use on `<button>`, `<a>` or wouter's `<Link>`. */
 export function btn({ variant = "filled", size = "md", className }: BtnOptions = {}) {
   return cn(
-    "site-focus inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl font-ui font-medium whitespace-nowrap select-none",
-    "transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40",
+    "site-focus inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-ui font-medium whitespace-nowrap select-none",
+    "transition-[background-color,border-color,opacity,transform] duration-(--time-press) active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     size === "sm" && "h-8 px-3.5 text-[13px]",
     size === "md" && "h-9 px-5 text-sm",
@@ -31,14 +31,14 @@ export function btn({ variant = "filled", size = "md", className }: BtnOptions =
 /** Square icon action in the ghost family. */
 export function iconBtn(className?: string) {
   return cn(
-    "site-focus inline-flex size-9 shrink-0 items-center justify-center rounded-2xl text-pencil transition-colors hover:bg-tile hover:text-ink [&_svg]:size-4",
+    "site-focus inline-flex size-9 shrink-0 items-center justify-center rounded-md text-pencil transition-colors hover:bg-tile hover:text-ink [&_svg]:size-4",
     className,
   );
 }
 
-/** Editorial punctuation: one serif phrase inside or after an Inter headline. */
+/** Editorial punctuation: one emphasized phrase inside or after an Inter headline. */
 export function Serif({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("font-editorial text-[1.22em] leading-none font-normal tracking-[-0.025em] italic", className)} {...props} />;
+  return <span className={cn("font-ui text-primary", className)} {...props} />;
 }
 
 /** Mono micro-label. */
@@ -192,7 +192,7 @@ export function Chip({ active, count, className, children, ...props }: React.Com
       type="button"
       aria-pressed={active}
       className={cn(
-        "site-focus inline-flex h-8 shrink-0 items-center gap-2 rounded-2xl border px-3 font-ui text-[13px] font-medium whitespace-nowrap transition-colors",
+        "site-focus inline-flex h-8 shrink-0 items-center gap-2 rounded-md border px-3 font-ui text-[13px] font-medium whitespace-nowrap transition-colors",
         active ? "site-bevel border-transparent bg-graphite text-on-graphite" : "border-hairline text-pencil hover:border-divider hover:text-ink",
         className,
       )}

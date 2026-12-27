@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-combobox",
   "type": "registry:component",
-  "title": "Combobox",
+  "title": "Motion Combobox",
   "description": "A searchable select with a sliding highlight.",
   "dependencies": [
     "lucide-react@^0.577.0",

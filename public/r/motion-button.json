@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-button",
   "type": "registry:component",
-  "title": "Button",
+  "title": "Motion Button",
   "description": "Spring-pressed buttons with stateful, magnetic and metallic variants.",
   "dependencies": [
     "lucide-react@^0.577.0",
@@ -11,6 +11,8 @@
   ],
   "registryDependencies": [
     "@dx/lib-ease",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

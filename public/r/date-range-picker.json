@@ -12,6 +12,8 @@
   "registryDependencies": [
     "@dx/lib-ease",
     "@dx/popover-morph",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

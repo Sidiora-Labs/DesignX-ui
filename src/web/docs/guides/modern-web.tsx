@@ -85,7 +85,7 @@ export function PerformanceGuide() {
       <CodeBlock lang="tsx" code={`<img\n  src={src}\n  alt={alt}\n  width={640}\n  height={360}\n  loading="lazy"\n  decoding="async"\n/>`} />
       <h2 id="scheduling">Scheduling work</h2>
       <p>Prefer CSS and browser observers for visual work. When a task still needs JavaScript, yield between chunks so input can be handled promptly.</p>
-      <CodeBlock lang="ts" code={`async function processQueue(queue: Task[]) {\n  for (const task of queue) {\n    task.run();\n    if ("yield" in scheduler) await scheduler.yield();\n    else await new Promise(requestAnimationFrame);\n  }\n}`} />
+      <CodeBlock lang="tsx" code={`async function processQueue(queue: Task[]) {\n  for (const task of queue) {\n    task.run();\n    if ("yield" in scheduler) await scheduler.yield();\n    else await new Promise(requestAnimationFrame);\n  }\n}`} />
       <h2 id="components">Component rules</h2>
       <ul>
         <li>Keep expensive demos lazy and keep hidden tabs out of the layout when they are not needed.</li>

@@ -43,6 +43,12 @@ for (const item of registryItems) {
     if (!safeRelativePath(file.path)) errors.push(`${name}.json has an unsafe file path: ${String(file.path)}`);
     if (file.target && !safeRelativePath(file.target)) errors.push(`${name}.json has an unsafe file target: ${String(file.target)}`);
     if (typeof file.content !== "string") errors.push(`${name}.json has a file without string content`);
+    // A missing dependency edge is invisible to the registry reference check below.
+    for (const [, hook] of String(file.content).matchAll(/from\s+["']@\/lib\/hooks\/([\w-]+)["']/g)) {
+      if (!detail.registryDependencies?.includes(`@dx/${hook}`)) {
+        errors.push(`${name}.json imports lib/hooks/${hook} without declaring @dx/${hook}`);
+      }
+    }
   }
   for (const dependency of detail.registryDependencies ?? []) {
     const local = typeof dependency === "string" ? dependency.match(/^@dx\/(.+)$/) : null;
@@ -55,6 +61,7 @@ for (const entry of indexItems) {
   if (indexedNames.has(entry?.name)) errors.push(`duplicate index item: ${String(entry?.name)}`);
   indexedNames.add(entry?.name);
   if (!names.has(entry?.name)) errors.push(`index.json references missing item: ${String(entry?.name)}`);
+  if (entry.variantOf && !names.has(entry.variantOf)) errors.push(`${entry.name} has unknown base ${entry.variantOf}`);
   const detail = registryItems.find((item) => item?.name === entry?.name);
   if (detail && detail.type !== entry.type) errors.push(`index.json type does not match ${entry.name}.json`);
 }

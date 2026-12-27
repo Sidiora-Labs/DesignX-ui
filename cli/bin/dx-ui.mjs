@@ -182,8 +182,9 @@ function targetFor(file, { base, aliases, custom }) {
     case "registry:ui":
       return path.join(aliasToDir(base, aliases.ui), name);
     case "registry:lib":
-      return path.join(aliasToDir(base, aliases.lib), name);
+      return path.join(aliasToDir(base, aliases.lib), rest.replace(/^lib\//, ""));
     case "registry:hook":
+      if (rest.startsWith("lib/hooks/")) return path.join(aliasToDir(base, aliases.lib), rest.slice(4));
       return path.join(aliasToDir(base, aliases.hooks), name);
     case "registry:component":
     case "registry:block":
@@ -280,7 +281,7 @@ async function add(root, names, flags) {
   }
   if (!names.length) {
     const index = await fetchItem(config.registry, "index");
-    log(`Usage: ${c.cyan("dx-ui add <component...>")}\n\nAvailable: ${index.map((i) => i.name).join(", ")}`);
+    log(`Usage: ${c.cyan("dx-ui add <component...>")}\n\nAvailable: ${index.filter((i) => !i.variantOf).map((i) => i.name).join(", ")}`);
     return;
   }
 
@@ -322,7 +323,7 @@ async function list(root) {
     ["Library", "registry:lib"],
   ];
   for (const [title, type] of groups) {
-    const rows = index.filter((i) => i.type === type);
+    const rows = index.filter((i) => i.type === type && !i.variantOf);
     if (!rows.length) continue;
     log(`\n${c.bold(title)} ${c.dim(`(${rows.length})`)}`);
     for (const r of rows) log(`  ${r.name.padEnd(20)} ${c.dim(r.description ?? "")}`);
@@ -337,7 +338,7 @@ ${c.bold("Usage")}
 ${c.bold("Commands")}
   init                 set up dx.json, theme CSS, utils and base dependencies
   add [components...]  add components and their dependencies
-  list                 list everything in the registry
+  list                 list components and blocks by family
 
 ${c.bold("Options")}
   -y, --yes            skip prompts and use defaults        (init)

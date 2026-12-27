@@ -12,6 +12,7 @@
   "registryDependencies": [
     "@dx/lib-ease",
     "@dx/lib-presence-gate",
+    "@dx/use-modal-scope",
     "@dx/utils"
   ],
   "files": [

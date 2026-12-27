@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-table",
   "type": "registry:component",
-  "title": "Table",
+  "title": "Motion Table",
   "description": "Sort, resize, reorder, select and edit — a motion data table.",
   "dependencies": [
     "@tanstack/react-virtual@^3.14.13",

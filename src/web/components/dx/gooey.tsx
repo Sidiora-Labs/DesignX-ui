@@ -10,15 +10,16 @@ import { cn } from "@/lib/utils";
 
 type GooeyFilterProps = {
   id?: string;
-  /** Blur radiushigher melts shapes together from further away. */
+  /** Blur radius. Higher values melts shapes together from further away. */
   blur?: number;
   /** Alpha contrast multiplier. */
   contrast?: number;
   /** Alpha threshold offset. */
   threshold?: number;
+  composite?: "blend" | "atop";
 };
 
-function GooeyFilter({ id = "dx-goo", blur = 4.4, contrast = 20, threshold = -7 }: GooeyFilterProps) {
+function GooeyFilter({ id = "dx-goo", blur = 4.4, contrast = 20, threshold = -7, composite = "blend" }: GooeyFilterProps) {
   return (
     <svg aria-hidden className="pointer-events-none absolute size-0" xmlns="http://www.w3.org/2000/svg" version="1.1">
       <defs>
@@ -30,7 +31,7 @@ function GooeyFilter({ id = "dx-goo", blur = 4.4, contrast = 20, threshold = -7 
             values={`1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${contrast} ${threshold}`}
             result="goo"
           />
-          <feBlend in="SourceGraphic" in2="goo" />
+          {composite === "atop" ? <feComposite in="SourceGraphic" in2="goo" operator="atop" /> : <feBlend in="SourceGraphic" in2="goo" />}
         </filter>
       </defs>
     </svg>

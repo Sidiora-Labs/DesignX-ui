@@ -140,7 +140,7 @@ export function PricingSimple() {
                   }`}
                 />
                 <button
-                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-white"
+                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-primary-foreground"
                   data-active={!isAnnual}
                   onClick={() => setIsAnnual(false)}
                   type="button"
@@ -148,7 +148,7 @@ export function PricingSimple() {
                   Monthly
                 </button>
                 <button
-                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-white"
+                  className="relative duration-500 data-[active=true]:font-medium data-[active=true]:text-primary-foreground"
                   data-active={isAnnual}
                   onClick={() => setIsAnnual(true)}
                   type="button"

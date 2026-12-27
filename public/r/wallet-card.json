@@ -13,6 +13,7 @@
     "@dx/action-swap",
     "@dx/lib-ease",
     "@dx/motion-button",
+    "@dx/use-dismiss",
     "@dx/utils"
   ],
   "files": [

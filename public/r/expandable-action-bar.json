@@ -9,6 +9,9 @@
     "motion@^14.0.0"
   ],
   "registryDependencies": [
+    "@dx/use-dismiss",
+    "@dx/use-hover-gesture",
+    "@dx/use-tap-gesture",
     "@dx/utils"
   ],
   "files": [

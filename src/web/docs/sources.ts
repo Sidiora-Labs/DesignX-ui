@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import { catalog } from "./catalog";
+import { registryCatalog as catalog } from "./catalog";
 import { collectItemFiles } from "./item-files";
 
 /** Raw sources of every registry component, keyed by "ui/button" / "dx/number-flow". */

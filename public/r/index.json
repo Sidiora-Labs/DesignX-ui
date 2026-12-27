@@ -22,7 +22,7 @@
   {
     "name": "theme",
     "type": "registry:style",
-    "title": "DX Theme",
+    "title": "Sidiora Signals",
     "description": "Tokens, surface ladder, state layers and the DX Gradient accent. Import after tailwindcss.",
     "registryDependencies": [
       "utils"
@@ -96,7 +96,7 @@
     "name": "button",
     "type": "registry:ui",
     "title": "Button",
-    "description": "Pill-shaped actions with a shared state-layer system. Seven variants, eight sizes.",
+    "description": "Rounded actions with a shared state-layer system. Seven variants, eight sizes.",
     "registryDependencies": [
       "utils"
     ]
@@ -940,6 +940,8 @@
     "registryDependencies": [
       "lib-ease",
       "popover-morph",
+      "use-media-query",
+      "use-touch-capable",
       "utils"
     ]
   },
@@ -1084,6 +1086,7 @@
     "description": "Source chips with favicons, a stacked overflow and hover previews.",
     "registryDependencies": [
       "lib-ease",
+      "use-favicon",
       "utils"
     ]
   },
@@ -1094,6 +1097,8 @@
     "description": "A progressive reveal for generated images, from noise to final frame.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -1333,6 +1338,8 @@
       "lib-ease",
       "motion-tooltip",
       "number-ticker",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -1368,6 +1375,8 @@
     "registryDependencies": [
       "lib-ease",
       "motion-tooltip",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -1390,6 +1399,8 @@
       "lib-ease",
       "motion-tooltip",
       "number-ticker",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -1402,6 +1413,8 @@
       "lib-ease",
       "motion-tooltip",
       "number-ticker",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -1414,6 +1427,8 @@
       "lib-ease",
       "motion-tooltip",
       "number-ticker",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2101,18 +2116,22 @@
   },
   {
     "name": "motion-button",
+    "variantOf": "button",
     "type": "registry:component",
-    "title": "Button",
+    "title": "Motion Button",
     "description": "Spring-pressed buttons with stateful, magnetic and metallic variants.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
   {
     "name": "motion-input",
+    "variantOf": "input",
     "type": "registry:component",
-    "title": "Input",
+    "title": "Motion Input",
     "description": "A text field with a floating label and animated validation.",
     "registryDependencies": [
       "utils"
@@ -2120,8 +2139,9 @@
   },
   {
     "name": "motion-select",
+    "variantOf": "select",
     "type": "registry:component",
-    "title": "Select",
+    "title": "Motion Select",
     "description": "A select whose popup grows out of its trigger.",
     "registryDependencies": [
       "lib-ease",
@@ -2139,8 +2159,9 @@
   },
   {
     "name": "motion-combobox",
+    "variantOf": "combobox",
     "type": "registry:component",
-    "title": "Combobox",
+    "title": "Motion Combobox",
     "description": "A searchable select with a sliding highlight.",
     "registryDependencies": [
       "lib-ease",
@@ -2160,8 +2181,9 @@
   },
   {
     "name": "motion-checkbox",
+    "variantOf": "checkbox",
     "type": "registry:component",
-    "title": "Checkbox",
+    "title": "Motion Checkbox",
     "description": "A checkbox with a drawn tick and squash on press.",
     "registryDependencies": [
       "lib-ease",
@@ -2170,6 +2192,7 @@
   },
   {
     "name": "radio",
+    "variantOf": "radio-group",
     "type": "registry:component",
     "title": "Radio",
     "description": "Radio options with a dot that glides between choices.",
@@ -2180,8 +2203,9 @@
   },
   {
     "name": "motion-switch",
+    "variantOf": "switch",
     "type": "registry:component",
-    "title": "Switch",
+    "title": "Motion Switch",
     "description": "A switch with a stretchy thumb.",
     "registryDependencies": [
       "utils"
@@ -2189,8 +2213,9 @@
   },
   {
     "name": "motion-tabs",
+    "variantOf": "tabs",
     "type": "registry:component",
-    "title": "Tabs",
+    "title": "Motion Tabs",
     "description": "Scrollable tabs with a shared-layout indicator.",
     "registryDependencies": [
       "lib-ease",
@@ -2199,6 +2224,7 @@
   },
   {
     "name": "otp-input",
+    "variantOf": "input-otp",
     "type": "registry:component",
     "title": "OTP Input",
     "description": "One-time-code slots with a travelling caret and success state.",
@@ -2215,6 +2241,7 @@
     "registryDependencies": [
       "lib-ease",
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2226,6 +2253,7 @@
     "registryDependencies": [
       "lib-ease",
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2237,6 +2265,7 @@
     "registryDependencies": [
       "lib-ease",
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2247,6 +2276,7 @@
     "description": "An equaliser-style slider of animated bars.",
     "registryDependencies": [
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2258,6 +2288,7 @@
     "registryDependencies": [
       "lib-ease",
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2268,6 +2299,7 @@
     "description": "A draggable ruler with momentum and detents.",
     "registryDependencies": [
       "lib-touch",
+      "use-slider",
       "utils"
     ]
   },
@@ -2290,6 +2322,8 @@
     "registryDependencies": [
       "lib-ease",
       "popover-morph",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2379,6 +2413,8 @@
     "description": "A button whose arrow stretches on hover.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2410,6 +2446,9 @@
     "title": "Expandable Action Bar",
     "description": "A floating bar that expands into a set of actions.",
     "registryDependencies": [
+      "use-dismiss",
+      "use-hover-gesture",
+      "use-tap-gesture",
       "utils"
     ]
   },
@@ -2420,6 +2459,8 @@
     "description": "Actions that collapse into a morphing overflow menu.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2435,6 +2476,7 @@
   },
   {
     "name": "motion-theme-toggle",
+    "variantOf": "theme-toggle",
     "type": "registry:component",
     "title": "Transition Toggle",
     "description": "A sun–moon toggle with rect, circle, blur and blinds View Transitions.",
@@ -2447,10 +2489,14 @@
   },
   {
     "name": "motion-popover",
+    "variantOf": "popover",
     "type": "registry:component",
-    "title": "Popover",
+    "title": "Motion Popover",
     "description": "A hover or click popover that springs from its anchor.",
     "registryDependencies": [
+      "use-dismiss",
+      "use-hover-gesture",
+      "use-tap-gesture",
       "utils"
     ]
   },
@@ -2466,18 +2512,23 @@
   },
   {
     "name": "motion-tooltip",
+    "variantOf": "tooltip",
     "type": "registry:component",
-    "title": "Tooltip",
+    "title": "Motion Tooltip",
     "description": "Tooltips that glide between anchors and can follow the cursor.",
     "registryDependencies": [
       "lib-ease",
+      "use-dismiss",
+      "use-hover-gesture",
+      "use-tap-gesture",
       "utils"
     ]
   },
   {
     "name": "motion-context-menu",
+    "variantOf": "context-menu",
     "type": "registry:component",
-    "title": "Context Menu",
+    "title": "Motion Context Menu",
     "description": "A right-click and long-press menu with spring entrance.",
     "registryDependencies": [
       "lib-ease",
@@ -2487,8 +2538,9 @@
   },
   {
     "name": "motion-drawer",
+    "variantOf": "drawer",
     "type": "registry:component",
-    "title": "Drawer",
+    "title": "Motion Drawer",
     "description": "A draggable drawer with snap points.",
     "registryDependencies": [
       "lib-ease",
@@ -2538,6 +2590,7 @@
     "registryDependencies": [
       "lib-ease",
       "lib-presence-gate",
+      "use-modal-scope",
       "utils"
     ]
   },
@@ -2550,6 +2603,10 @@
       "lib-command-search",
       "lib-ease",
       "lib-presence-gate",
+      "use-media-query",
+      "use-on-open",
+      "use-row-cursor",
+      "use-touch-capable",
       "utils"
     ]
   },
@@ -2560,6 +2617,8 @@
     "description": "A search button that morphs into a results panel.",
     "registryDependencies": [
       "lib-ease",
+      "use-on-open",
+      "use-row-cursor",
       "utils"
     ]
   },
@@ -2582,6 +2641,9 @@
     "registryDependencies": [
       "action-swap",
       "lib-ease",
+      "use-dismiss",
+      "use-hover-gesture",
+      "use-tap-gesture",
       "utils"
     ]
   },
@@ -2597,6 +2659,7 @@
   },
   {
     "name": "motion-dynamic-island",
+    "variantOf": "dynamic-island",
     "type": "registry:component",
     "title": "Live Activity Island",
     "description": "A pill that morphs between live activities.",
@@ -2607,12 +2670,15 @@
   },
   {
     "name": "motion-breadcrumb",
+    "variantOf": "breadcrumb",
     "type": "registry:component",
-    "title": "Breadcrumb",
+    "title": "Motion Breadcrumb",
     "description": "Breadcrumbs that collapse and expand with motion.",
     "registryDependencies": [
       "lib-ease",
       "popover-morph",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2648,6 +2714,7 @@
   },
   {
     "name": "expandable-tabs",
+    "variantOf": "expanding-tabs",
     "type": "registry:component",
     "title": "Expandable Tabs",
     "description": "Icon tabs that expand to show labels.",
@@ -2695,11 +2762,15 @@
     "description": "A link rail that previews each destination on hover.",
     "registryDependencies": [
       "lib-ease",
+      "use-dismiss",
+      "use-hover-gesture",
+      "use-tap-gesture",
       "utils"
     ]
   },
   {
     "name": "bouncy-accordion",
+    "variantOf": "accordion",
     "type": "registry:component",
     "title": "Bouncy Accordion",
     "description": "An accordion with springy open and close.",
@@ -2741,8 +2812,9 @@
   },
   {
     "name": "motion-table",
+    "variantOf": "table",
     "type": "registry:component",
-    "title": "Table",
+    "title": "Motion Table",
     "description": "Sort, resize, reorder, select and edit — a motion data table.",
     "registryDependencies": [
       "lib-ease",
@@ -2769,6 +2841,8 @@
     "description": "A folder that opens to reveal project files.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2779,6 +2853,8 @@
     "description": "A card that tilts toward the pointer.",
     "registryDependencies": [
       "lib-ease",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2791,6 +2867,7 @@
       "action-swap",
       "lib-ease",
       "motion-button",
+      "use-dismiss",
       "utils"
     ]
   },
@@ -2826,6 +2903,8 @@
       "action-swap",
       "lib-ease",
       "motion-tooltip",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2884,6 +2963,11 @@
     "registryDependencies": [
       "lib-ease",
       "motion-tooltip",
+      "use-dismiss",
+      "use-hover-capable",
+      "use-hover-gesture",
+      "use-media-query",
+      "use-tap-gesture",
       "utils"
     ]
   },
@@ -2924,6 +3008,8 @@
     "registryDependencies": [
       "lib-ease",
       "text-reveal",
+      "use-hover-capable",
+      "use-media-query",
       "utils"
     ]
   },
@@ -2957,6 +3043,7 @@
   },
   {
     "name": "motion-text-shimmer",
+    "variantOf": "text-shimmer",
     "type": "registry:component",
     "title": "Shimmer Text",
     "description": "A light sweep across text.",
@@ -2987,6 +3074,7 @@
   },
   {
     "name": "number-ticker",
+    "variantOf": "number-flow",
     "type": "registry:component",
     "title": "Number Ticker",
     "description": "Rolling digit columns for counters and prices.",
@@ -3007,6 +3095,7 @@
   },
   {
     "name": "animated-badge",
+    "variantOf": "badge",
     "type": "registry:component",
     "title": "Animated Badge",
     "description": "Badges that morph between states.",
@@ -3017,6 +3106,7 @@
   },
   {
     "name": "loader",
+    "variantOf": "spinner",
     "type": "registry:component",
     "title": "Loader",
     "description": "A set of small, calm loading indicators.",
@@ -3064,6 +3154,7 @@
   },
   {
     "name": "motion-parallax",
+    "variantOf": "parallax",
     "type": "registry:component",
     "title": "Parallax Layers",
     "description": "Scroll-linked parallax layers.",
@@ -3251,6 +3342,7 @@
   },
   {
     "name": "shimmer-sweep",
+    "variantOf": "text-shimmer",
     "type": "registry:component",
     "title": "Shimmer Sweep",
     "description": "A highlight that sweeps across text on a loop.",
@@ -3738,6 +3830,7 @@
   },
   {
     "name": "digit-roll",
+    "variantOf": "number-flow",
     "type": "registry:component",
     "title": "Digit Roll",
     "description": "A number whose digits roll to each new value.",
@@ -3802,6 +3895,7 @@
   },
   {
     "name": "animated-file-upload",
+    "variantOf": "file-upload",
     "type": "registry:component",
     "title": "Animated File Upload",
     "description": "A drag-and-drop upload zone with animated file rows.",
@@ -3811,6 +3905,7 @@
   },
   {
     "name": "animated-input",
+    "variantOf": "input",
     "type": "registry:component",
     "title": "Animated Input",
     "description": "A text field with a floating label and animated focus ring.",
@@ -3818,6 +3913,7 @@
   },
   {
     "name": "animated-number-input",
+    "variantOf": "number-field",
     "type": "registry:component",
     "title": "Animated Number Input",
     "description": "A numeric field with rolling digits, keyboard stepping and scrub-to-change.",
@@ -3828,6 +3924,7 @@
   },
   {
     "name": "animated-otp-input",
+    "variantOf": "input-otp",
     "type": "registry:component",
     "title": "Animated OTP Input",
     "description": "A one-time-code input whose slots pop as you type.",
@@ -3837,6 +3934,7 @@
   },
   {
     "name": "animated-progress-bar",
+    "variantOf": "progress",
     "type": "registry:component",
     "title": "Animated Progress Bar",
     "description": "A progress bar with spring fill and optional label.",
@@ -3853,6 +3951,7 @@
   },
   {
     "name": "animated-tabs",
+    "variantOf": "tabs",
     "type": "registry:component",
     "title": "Animated Tabs",
     "description": "Tabs with a sliding pill indicator.",
@@ -3869,6 +3968,7 @@
   },
   {
     "name": "animated-toggle",
+    "variantOf": "switch",
     "type": "registry:component",
     "title": "Animated Toggle",
     "description": "A toggle switch with morph and icon variants.",
@@ -3878,6 +3978,7 @@
   },
   {
     "name": "animated-tooltip",
+    "variantOf": "tooltip",
     "type": "registry:component",
     "title": "Animated Tooltip",
     "description": "A spring tooltip with four placements.",
@@ -3887,6 +3988,7 @@
   },
   {
     "name": "spring-accordion",
+    "variantOf": "accordion",
     "type": "registry:component",
     "title": "Spring Accordion",
     "description": "An accordion that opens on a soft spring.",
@@ -3894,6 +3996,7 @@
   },
   {
     "name": "spring-dropdown",
+    "variantOf": "dropdown-menu",
     "type": "registry:component",
     "title": "Spring Dropdown",
     "description": "A minimal dropdown that drops in on a spring.",
@@ -3901,10 +4004,13 @@
   },
   {
     "name": "spring-modal",
+    "variantOf": "dialog",
     "type": "registry:component",
     "title": "Spring Modal",
     "description": "A focused modal with a scale-in entrance.",
-    "registryDependencies": []
+    "registryDependencies": [
+      "use-on-click-outside"
+    ]
   },
   {
     "name": "spring-toast",
@@ -3915,6 +4021,7 @@
   },
   {
     "name": "animated-radio-group",
+    "variantOf": "radio-group",
     "type": "registry:component",
     "title": "Animated Radio Group",
     "description": "A radio group with a springy selection indicator.",
@@ -3925,6 +4032,7 @@
   },
   {
     "name": "animated-checkbox",
+    "variantOf": "checkbox",
     "type": "registry:component",
     "title": "Animated Checkbox",
     "description": "A checkbox with a drawn checkmark and an indeterminate state.",
@@ -3935,6 +4043,7 @@
   },
   {
     "name": "animated-combobox",
+    "variantOf": "combobox",
     "type": "registry:component",
     "title": "Animated Combobox",
     "description": "A filterable combobox with async search and keyboard navigation.",
@@ -3948,6 +4057,7 @@
   },
   {
     "name": "animated-context-menu",
+    "variantOf": "context-menu",
     "type": "registry:component",
     "title": "Animated Context Menu",
     "description": "A right-click menu with nested submenus and spring motion.",
@@ -3969,6 +4079,7 @@
   },
   {
     "name": "animated-dialog",
+    "variantOf": "dialog",
     "type": "registry:component",
     "title": "Animated Dialog",
     "description": "Dialog and alert dialog with a spring scale entrance.",
@@ -3980,6 +4091,7 @@
   },
   {
     "name": "animated-drawer",
+    "variantOf": "drawer",
     "type": "registry:component",
     "title": "Animated Drawer",
     "description": "A drawer that slides from any side.",
@@ -3990,6 +4102,7 @@
   },
   {
     "name": "animated-dropdown",
+    "variantOf": "dropdown-menu",
     "type": "registry:component",
     "title": "Animated Dropdown",
     "description": "A dropdown menu with nested submenus and keyboard navigation.",
@@ -4043,6 +4156,7 @@
   },
   {
     "name": "animated-select",
+    "variantOf": "select",
     "type": "registry:component",
     "title": "Animated Select",
     "description": "A select whose list springs open beneath the trigger.",
@@ -4062,6 +4176,7 @@
   },
   {
     "name": "theme-switch",
+    "variantOf": "theme-toggle",
     "type": "registry:component",
     "title": "Theme Switch",
     "description": "Light, dark and system switches in sun-moon, pill, switch and orb styles.",
@@ -4101,6 +4216,7 @@
   },
   {
     "name": "notch-island",
+    "variantOf": "dynamic-island",
     "type": "registry:component",
     "title": "Notch Island",
     "description": "A pill that expands into rich states like calls, timers and music.",
@@ -4123,16 +4239,18 @@
     "registryDependencies": [
       "avatar",
       "lib-demo-data",
+      "use-on-click-outside",
       "utils"
     ]
   },
   {
     "name": "gooey-filter",
+    "variantOf": "gooey",
     "type": "registry:component",
-    "title": "Gooey Filter",
+    "title": "Gooey Wrapper",
     "description": "An SVG goo filter that melts shapes together.",
     "registryDependencies": [
-      "utils"
+      "gooey"
     ]
   },
   {
@@ -4141,11 +4259,13 @@
     "title": "Gooey Popover",
     "description": "A popover that oozes out of its trigger.",
     "registryDependencies": [
+      "use-on-click-outside",
       "utils"
     ]
   },
   {
     "name": "infinite-slider",
+    "variantOf": "marquee",
     "type": "registry:component",
     "title": "Infinite Slider",
     "description": "An endless marquee that slows on hover.",
@@ -4275,6 +4395,7 @@
   },
   {
     "name": "spinner-set",
+    "variantOf": "spinner",
     "type": "registry:component",
     "title": "Spinner Set",
     "description": "A set of small motion loaders — orbit, pulse, bars and more.",
@@ -4293,6 +4414,7 @@
   },
   {
     "name": "reading-progress",
+    "variantOf": "scroll-progress",
     "type": "registry:component",
     "title": "Reading Progress",
     "description": "Reading progress as a bar, ring, number or segments.",
@@ -4311,6 +4433,7 @@
   },
   {
     "name": "animated-breadcrumb",
+    "variantOf": "breadcrumb",
     "type": "registry:component",
     "title": "Animated Breadcrumb",
     "description": "Breadcrumbs that stagger in.",
@@ -4349,6 +4472,7 @@
   },
   {
     "name": "folder-tree",
+    "variantOf": "file-tree",
     "type": "registry:component",
     "title": "Folder Tree",
     "description": "A collapsible file tree with spring disclosure.",
@@ -4376,6 +4500,7 @@
   },
   {
     "name": "animated-pagination",
+    "variantOf": "pagination",
     "type": "registry:component",
     "title": "Animated Pagination",
     "description": "Pagination with a spring active indicator.",
@@ -4525,7 +4650,9 @@
     "type": "registry:component",
     "title": "Job Listing",
     "description": "A job board list that expands into details.",
-    "registryDependencies": []
+    "registryDependencies": [
+      "use-on-click-outside"
+    ]
   },
   {
     "name": "scrollable-card-stack",
@@ -4598,6 +4725,7 @@
     "description": "A feedback dock that morphs from a pill into a panel and back.",
     "registryDependencies": [
       "press-button",
+      "use-on-click-outside",
       "voice-orb"
     ]
   },
@@ -4628,6 +4756,84 @@
     "type": "registry:lib",
     "title": "lib-ease",
     "registryDependencies": []
+  },
+  {
+    "name": "use-dismiss",
+    "type": "registry:hook",
+    "title": "use-dismiss",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-favicon",
+    "type": "registry:hook",
+    "title": "use-favicon",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-hover-capable",
+    "type": "registry:hook",
+    "title": "use-hover-capable",
+    "registryDependencies": [
+      "use-media-query"
+    ]
+  },
+  {
+    "name": "use-hover-gesture",
+    "type": "registry:hook",
+    "title": "use-hover-gesture",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-media-query",
+    "type": "registry:hook",
+    "title": "use-media-query",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-modal-scope",
+    "type": "registry:hook",
+    "title": "use-modal-scope",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-on-click-outside",
+    "type": "registry:hook",
+    "title": "use-on-click-outside",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-on-open",
+    "type": "registry:hook",
+    "title": "use-on-open",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-row-cursor",
+    "type": "registry:hook",
+    "title": "use-row-cursor",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-slider",
+    "type": "registry:hook",
+    "title": "use-slider",
+    "registryDependencies": [
+      "lib-touch"
+    ]
+  },
+  {
+    "name": "use-tap-gesture",
+    "type": "registry:hook",
+    "title": "use-tap-gesture",
+    "registryDependencies": []
+  },
+  {
+    "name": "use-touch-capable",
+    "type": "registry:hook",
+    "title": "use-touch-capable",
+    "registryDependencies": [
+      "use-media-query"
+    ]
   },
   {
     "name": "lib-presence-gate",
@@ -4672,6 +4878,86 @@
     "type": "registry:lib",
     "title": "lib-utils",
     "registryDependencies": []
+  },
+  {
+    "name": "signal-prompt",
+    "type": "registry:block",
+    "title": "Ask Atlas",
+    "description": "Remotion video · AI prompt to animated regional comparison chart.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-inbox",
+    "type": "registry:block",
+    "title": "Field notes",
+    "description": "Remotion video · A chat exchange saved as a launch note.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-direct",
+    "type": "registry:block",
+    "title": "Riverside",
+    "description": "Remotion video · Direct messages with delivery checks and a heart reaction.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-channel",
+    "type": "registry:block",
+    "title": "Design ops",
+    "description": "Remotion video · A team channel with threaded approvals.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-signup",
+    "type": "registry:block",
+    "title": "Join Studio North",
+    "description": "Remotion video · Email entry, consent and account confirmation.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-checkout",
+    "type": "registry:block",
+    "title": "Studio billing",
+    "description": "Remotion video · Annual pricing switch, order review and receipt.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-settings",
+    "type": "registry:block",
+    "title": "Focus sessions",
+    "description": "Remotion video · Reminder switch, timing menu and volume slider.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
+  },
+  {
+    "name": "signal-onboarding",
+    "type": "registry:block",
+    "title": "Workspace setup",
+    "description": "Remotion video · Three-step onboarding with progress and invites.",
+    "registryDependencies": [
+      "badge",
+      "card"
+    ]
   },
   {
     "name": "dashboard-01",

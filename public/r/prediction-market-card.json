@@ -13,6 +13,8 @@
     "@dx/action-swap",
     "@dx/lib-ease",
     "@dx/motion-tooltip",
+    "@dx/use-hover-capable",
+    "@dx/use-media-query",
     "@dx/utils"
   ],
   "files": [

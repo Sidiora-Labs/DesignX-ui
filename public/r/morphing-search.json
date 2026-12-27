@@ -11,6 +11,8 @@
   ],
   "registryDependencies": [
     "@dx/lib-ease",
+    "@dx/use-on-open",
+    "@dx/use-row-cursor",
     "@dx/utils"
   ],
   "files": [

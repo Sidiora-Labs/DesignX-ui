@@ -3,7 +3,7 @@
   "author": "DesignX <ui@designx.dev>",
   "name": "motion-input",
   "type": "registry:component",
-  "title": "Input",
+  "title": "Motion Input",
   "description": "A text field with a floating label and animated validation.",
   "dependencies": [
     "motion@^14.0.0"

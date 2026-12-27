@@ -36,7 +36,8 @@ export function CodeBlock({ code, lang = "tsx", title, className, collapsible = 
         <div className="flex h-10 items-center gap-2 border-b border-divider/60 px-4 font-code text-xs tracking-[-0.025em] text-pencil">{title}</div>
       )}
       <CopyButton value={trimmed} className={cn("absolute right-2 z-10", title ? "top-1" : "top-2")} />
-      <div
+      <section
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to scroll long source lines.
         tabIndex={0}
         aria-label={typeof title === "string" ? `${title} code` : "Code example"}
         className={cn("relative overflow-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring", long && !expanded && "overflow-hidden")}
@@ -54,7 +55,7 @@ export function CodeBlock({ code, lang = "tsx", title, className, collapsible = 
             </button>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }
