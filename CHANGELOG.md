@@ -39,21 +39,21 @@ Releases are marked by version bumps of the CLI in `cli/package.json`. Each entr
 - Technology badges in the README. ([1aa6f90])
 - A Vercel config with SPA rewrites, security headers and caching for `/r/*` registry files. ([8ba9285])
 
-### Changed
+### Theme, registry and CLI
 
-- The theme radius scale now derives from a single `--radius` token (12px by default, so nothing moves). Set `--radius` to re-round every component.
+- Set `--radius` to adjust the radius scale for every component. The default is 12px.
 - The docs site wears a monochrome "graphite on vellum" skin, and the docs sidebar is collapsible and filterable.
-- Registry items now link to their docs on `dxuireact.com` instead of `ui.designx.dev`. ([dbec129])
+- Registry items link to their docs on `dxuireact.com`. ([dbec129])
 - The registry builder resolves multi-file kit items and their libs for the new groups, and accepts single-quoted imports. ([dbec129])
-- The lint config now reports seven more jsx-a11y and React rules as warnings. ([dbec129])
-- The docs footer shows the npm package name instead of the version. ([8ba9285])
-- Landing page components are more responsive on mobile. ([2d71001])
-- The CLI version is now 0.5.0. ([65b1662])
+- The lint config reports seven additional jsx-a11y and React rules as warnings. ([dbec129])
+- The docs footer shows the npm package name. ([8ba9285])
+- Landing page components adapt to mobile screens. ([2d71001])
+- The CLI version is 0.5.0. ([65b1662])
 
-### Fixed
+### Navigation and commands
 
-- Refreshing a docs page on Vercel no longer returns a 404. ([e603a6b])
-- The CLI `bin` path in `cli/package.json` no longer starts with `./`. ([14d271a])
+- Docs pages support direct navigation and refresh on Vercel. ([e603a6b])
+- The `dx-ui` command runs `bin/dx-ui.mjs` as defined in `cli/package.json`. ([14d271a])
 
 ## [0.1.0] - 2026-10-03
 
